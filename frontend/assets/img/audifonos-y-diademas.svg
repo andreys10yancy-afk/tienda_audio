@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="Ilustración de audífonos">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#141b2d"/>
+      <stop offset="100%" stop-color="#0a0e18"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#4de2c0"/>
+      <stop offset="100%" stop-color="#2b8fd6"/>
+    </linearGradient>
+    <filter id="glow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="14" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg)"/>
+  <g opacity=".07" stroke="#4de2c0" stroke-width="1">
+    <path d="M0 120h800M0 240h800M0 360h800M0 480h800M160 0v600M320 0v600M480 0v600M640 0v600"/>
+  </g>
+  <circle cx="400" cy="280" r="180" fill="none" stroke="#4de2c0" stroke-opacity=".12" stroke-width="2"/>
+  <circle cx="400" cy="280" r="140" fill="none" stroke="#4de2c0" stroke-opacity=".08" stroke-width="2"/>
+  <g filter="url(#glow)" fill="none" stroke="url(#accent)" stroke-width="18" stroke-linecap="round">
+    <path d="M265 300v-35c0-75 60-135 135-135s135 60 135 135v35"/>
+  </g>
+  <g filter="url(#glow)">
+    <rect x="225" y="285" width="80" height="125" rx="34" fill="#1b2740" stroke="url(#accent)" stroke-width="10"/>
+    <rect x="495" y="285" width="80" height="125" rx="34" fill="#1b2740" stroke="url(#accent)" stroke-width="10"/>
+    <rect x="243" y="305" width="44" height="85" rx="22" fill="#4de2c0" opacity=".25"/>
+    <rect x="513" y="305" width="44" height="85" rx="22" fill="#4de2c0" opacity=".25"/>
+  </g>
+  <text x="400" y="520" text-anchor="middle" fill="#e8f6ff" font-family="Arial, Helvetica, sans-serif" font-size="38" font-weight="700" letter-spacing="3">AUDÍFONOS</text>
+  <text x="400" y="558" text-anchor="middle" fill="#7d93b5" font-family="Arial, Helvetica, sans-serif" font-size="20" letter-spacing="2">Y DIADEMAS</text>
+</svg>

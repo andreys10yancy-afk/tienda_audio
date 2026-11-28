@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SONORA | Tienda de equipos de audio</title>
+  <meta name="description" content="Catálogo de audífonos, parlantes, micrófonos e interfaces de audio. Proyecto Formativa 2 - Django + PostgreSQL + Foundation.">
+
+  <!-- Foundation 6 (CDN) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/foundation-sites@6.9.0/dist/css/foundation.min.css">
+  <link rel="stylesheet" href="assets/css/estilos.css">
+</head>
+<body>
+
+  <!-- Barra superior -->
+  <header class="topbar">
+    <div class="grid-container">
+      <div class="grid-x grid-margin-x align-middle" style="padding: 1rem 0;">
+        <div class="cell small-8 medium-4">
+          <a href="index.html" class="logo">SONORA<span class="logo-dot">.</span><small>audio</small></a>
+        </div>
+        <div class="cell small-4 medium-8 text-right show-for-medium">
+          <span class="tag-tech">Django REST · PostgreSQL · Foundation</span>
+          <a href="#catalogo" class="button button-small">Ver catálogo</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="grid-container">
+      <div class="grid-x grid-margin-x align-middle">
+        <div class="cell medium-7">
+          <p class="eyebrow">ESTUDIO · ESCUCHA · CREACIÓN</p>
+          <h1>El sonido que<br><span>tu proyecto merece.</span></h1>
+          <p class="hero-copy">Audífonos, monitores, micrófonos e interfaces seleccionados para músicos, productores y creadores de contenido.</p>
+          <div class="hero-actions">
+            <a href="#catalogo" class="button primary">Explorar equipos</a>
+            <button class="button hollow" id="btn-destacados">Ver destacados</button>
+          </div>
+        </div>
+        <div class="cell medium-5 text-center hide-for-small-only">
+          <div class="hero-visual">
+            <div class="wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            <p>30+ equipos · 12 marcas · 6 categorías</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Categorías -->
+  <section class="categorias">
+    <div class="grid-container">
+      <h2 class="section-title">Explora por categoría</h2>
+      <div class="chips" id="chips-categorias">
+        <span class="cargando">Cargando categorías…</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Catálogo -->
+  <main id="catalogo" class="catalogo">
+    <div class="grid-container">
+      <div class="grid-x grid-margin-x">
+
+        <!-- Filtros -->
+        <aside class="cell small-12 medium-4 large-3">
+          <div class="filtros">
+            <div class="filtros-head">
+              <h3>Filtros</h3>
+              <button class="clear-link" id="limpiar-filtros">Limpiar</button>
+            </div>
+
+            <label for="buscar">Buscar</label>
+            <input type="search" id="buscar" placeholder="Ej. SM58, monitors…">
+
+            <label for="ordenar">Ordenar por</label>
+            <select id="ordenar">
+              <option value="nombre">Nombre (A-Z)</option>
+              <option value="precio">Precio: menor a mayor</option>
+              <option value="-precio">Precio: mayor a menor</option>
+              <option value="-creado_en">Más recientes</option>
+            </select>
+
+            <label for="precio-max">Precio máximo: <strong id="precio-max-label">$2.000.000</strong></label>
+            <input type="range" id="precio-max" min="50000" max="2500000" step="50000" value="2500000">
+
+            <fieldset class="fieldset-marcas">
+              <legend>Marcas</legend>
+              <div id="lista-marcas"><span class="cargando">Cargando…</span></div>
+            </fieldset>
+
+            <label class="check-destacado">
+              <input type="checkbox" id="solo-destacados"> Solo destacados
+            </label>
+          </div>
+        </aside>
+
+        <!-- Productos -->
+        <section class="cell small-12 medium-8 large-9">
+          <div class="resultados-head">
+            <div>
+              <h2 class="section-title">Nuestros equipos</h2>
+              <p id="contador" class="contador">Cargando productos…</p>
+            </div>
+          </div>
+          <div id="aviso" class="aviso" hidden></div>
+          <div class="grid-x grid-margin-x small-up-1 medium-up-2 large-up-3" id="grilla-productos">
+            <div class="cell"><div class="cargando">Cargando productos desde la API…</div></div>
+          </div>
+          <div class="paginacion text-center" id="paginacion" hidden>
+            <button class="button hollow button-small" id="btn-anterior">← Anterior</button>
+            <span id="pagina-actual"></span>
+            <button class="button hollow button-small" id="btn-siguiente">Siguiente →</button>
+          </div>
+        </section>
+
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="grid-container">
+      <p>SONORA · Formativa 2 — Backend con Django REST Framework + PostgreSQL, frontend con Foundation 6.</p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/foundation-sites@6.9.0/dist/js/foundation.min.js"></script>
+  <script src="assets/js/api.js"></script>
+  <script src="assets/js/catalogo.js"></script>
+  <script>
+    $(document).foundation();
+  </script>
+</body>
+</html>

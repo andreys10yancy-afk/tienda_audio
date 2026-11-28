@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Detalle del producto | SONORA</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/foundation-sites@6.9.0/dist/css/foundation.min.css">
+  <link rel="stylesheet" href="assets/css/estilos.css">
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="grid-container">
+      <div class="grid-x grid-margin-x align-middle" style="padding: 1rem 0;">
+        <div class="cell small-8 medium-6">
+          <a href="index.html" class="logo">SONORA<span class="logo-dot">.</span><small>audio</small></a>
+        </div>
+        <div class="cell small-4 medium-6 text-right">
+          <a href="index.html" class="button hollow button-small">← Volver al catálogo</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="detalle">
+    <div class="grid-container">
+      <div id="contenido-detalle">
+        <div class="cargando text-center" style="padding: 4rem 0;">Cargando producto desde la API…</div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="grid-container">
+      <p>SONORA · Formativa 2 — Backend con Django REST Framework + PostgreSQL, frontend con Foundation 6.</p>
+    </div>
+  </footer>
+
+  <!-- Esta página no usa componentes JS de Foundation: solo su CSS. -->
+  <script src="assets/js/api.js"></script>
+  <script src="assets/js/detalle.js"></script>
+</body>
+</html>

@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="Ilustración de amplificador">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#20261a"/>
+      <stop offset="100%" stop-color="#0a0e18"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#d8e85c"/>
+      <stop offset="100%" stop-color="#57c98a"/>
+    </linearGradient>
+    <filter id="glow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="12" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg)"/>
+  <g opacity=".07" stroke="#d8e85c" stroke-width="1">
+    <path d="M0 120h800M0 240h800M0 360h800M0 480h800M160 0v600M320 0v600M480 0v600M640 0v600"/>
+  </g>
+  <circle cx="400" cy="280" r="180" fill="none" stroke="#d8e85c" stroke-opacity=".1" stroke-width="2"/>
+  <g filter="url(#glow)">
+    <rect x="190" y="170" width="420" height="220" rx="18" fill="#1d2417" stroke="url(#accent)" stroke-width="10"/>
+    <rect x="218" y="198" width="364" height="62" rx="8" fill="#0d1209" stroke="#57c98a" stroke-opacity=".5" stroke-width="3"/>
+    <g fill="#d8e85c">
+      <rect x="236" y="215" width="8" height="28" rx="3"/><rect x="252" y="208" width="8" height="35" rx="3"/>
+      <rect x="268" y="222" width="8" height="21" rx="3"/><rect x="284" y="211" width="8" height="32" rx="3"/>
+      <rect x="300" y="218" width="8" height="25" rx="3"/><rect x="316" y="205" width="8" height="38" rx="3"/>
+    </g>
+    <g fill="none" stroke="url(#accent)" stroke-width="7">
+      <circle cx="280" cy="325" r="30"/><circle cx="400" cy="325" r="30"/><circle cx="520" cy="325" r="30"/>
+    </g>
+    <g stroke="#d8e85c" stroke-width="5" stroke-linecap="round">
+      <path d="M280 325v-18M400 325l14-16M520 325l-16-14"/>
+    </g>
+    <circle cx="595" cy="325" r="9" fill="#d8e85c"/>
+  </g>
+  <text x="400" y="520" text-anchor="middle" fill="#f4ffd9" font-family="Arial, Helvetica, sans-serif" font-size="36" font-weight="700" letter-spacing="2">AMPLIFICADORES</text>
+  <text x="400" y="558" text-anchor="middle" fill="#94a37c" font-family="Arial, Helvetica, sans-serif" font-size="20" letter-spacing="2">Y MEZCLADORES</text>
+</svg>

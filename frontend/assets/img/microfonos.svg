@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="Ilustración de micrófono">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#291a1d"/>
+      <stop offset="100%" stop-color="#0a0e18"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ff8a5b"/>
+      <stop offset="100%" stop-color="#ffd166"/>
+    </linearGradient>
+    <filter id="glow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="14" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg)"/>
+  <g opacity=".07" stroke="#ff8a5b" stroke-width="1">
+    <path d="M0 120h800M0 240h800M0 360h800M0 480h800M160 0v600M320 0v600M480 0v600M640 0v600"/>
+  </g>
+  <circle cx="400" cy="280" r="180" fill="none" stroke="#ff8a5b" stroke-opacity=".12" stroke-width="2"/>
+  <g filter="url(#glow)">
+    <rect x="360" y="95" width="80" height="200" rx="40" fill="#2a1c1a" stroke="url(#accent)" stroke-width="9"/>
+    <g stroke="#ff8a5b" stroke-opacity=".7" stroke-width="4">
+      <path d="M378 125h44M378 145h44M378 165h44M378 185h44M378 205h44M378 225h44"/>
+    </g>
+    <path d="M325 250a75 75 0 0 0 150 0" fill="none" stroke="url(#accent)" stroke-width="11" stroke-linecap="round"/>
+    <path d="M400 325v70" stroke="url(#accent)" stroke-width="11" stroke-linecap="round"/>
+    <path d="M340 400h120" stroke="url(#accent)" stroke-width="11" stroke-linecap="round"/>
+  </g>
+  <g fill="none" stroke="#ff8a5b" stroke-opacity=".35" stroke-width="4">
+    <path d="M270 175a170 170 0 0 0 0 150M530 175a170 170 0 0 1 0 150"/>
+    <path d="M225 145a230 230 0 0 0 0 210M575 145a230 230 0 0 1 0 210"/>
+  </g>
+  <text x="400" y="520" text-anchor="middle" fill="#fff0e2" font-family="Arial, Helvetica, sans-serif" font-size="38" font-weight="700" letter-spacing="4">MICRÓFONOS</text>
+  <text x="400" y="558" text-anchor="middle" fill="#b99a8b" font-family="Arial, Helvetica, sans-serif" font-size="20" letter-spacing="2">VOZ Y GRABACIÓN</text>
+</svg>
