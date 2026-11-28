@@ -1,0 +1,147 @@
+{% extends "base.html" %}
+{% load cop %}
+
+{% block titulo %}{{ producto.nombre }} · SONORA{% endblock %}
+{% block descripcion %}{{ producto.descripcion|truncatewords:25 }}{% endblock %}
+
+{% block contenido %}
+<section class="pagina-cabecera pagina-cabecera-compacta">
+  <div class="grid-container">
+    <nav class="migas" aria-label="Ruta de navegación">
+      <a href="{% url 'paginas:home' %}">Inicio</a><span>/</span>
+      <a href="{% url 'catalogo:lista' %}">Catálogo</a><span>/</span>
+      <a href="{% url 'catalogo:lista' %}?categoria={{ producto.categoria.slug }}">{{ producto.categoria.nombre }}</a><span>/</span>
+      <span>{{ producto.nombre }}</span>
+    </nav>
+  </div>
+</section>
+
+<section class="seccion seccion-detalle">
+  <div class="grid-container">
+    <div class="grid-x grid-margin-x detalle-grid">
+      <div class="cell small-12 medium-6">
+        <div class="galeria">
+          {% if imagenes %}
+            {% with principal=imagenes.0 %}
+              <div class="galeria-principal">
+                <img id="imagen-principal" src="{{ principal.url }}" alt="{{ principal.alt|default:producto.nombre }}">
+                {% if producto.tiene_oferta %}<span class="badge oferta badge-grande">-{{ producto.descuento_porcentaje }}%</span>{% endif %}
+              </div>
+              <div class="galeria-miniaturas" role="group" aria-label="Galería de imágenes">
+                {% for imagen in imagenes %}
+                  <button type="button" class="miniatura {% if forloop.first %}activa{% endif %}" data-imagen="{{ imagen.url }}" data-alt="{{ imagen.alt|default:producto.nombre }}" aria-label="Ver imagen {{ forloop.counter }}">
+                    <img src="{{ imagen.url }}" alt="">
+                  </button>
+                {% endfor %}
+              </div>
+            {% endwith %}
+          {% else %}
+            <div class="galeria-principal">
+              <img src="{{ producto.imagen_url }}" alt="{{ producto.nombre }}">
+            </div>
+          {% endif %}
+        </div>
+      </div>
+
+      <div class="cell small-12 medium-6">
+        <div class="detalle-info">
+          <p class="producto-marca">{{ producto.marca.nombre }}{% if producto.marca.pais %} · {{ producto.marca.pais }}{% endif %}</p>
+          <h1>{{ producto.nombre }}</h1>
+          <p class="detalle-sku">SKU {{ producto.sku|default:"—" }} · {{ producto.categoria.nombre }}</p>
+
+          <div class="detalle-precio">
+            {% if producto.tiene_oferta %}
+              <span class="precio-antes">{{ producto.precio|cop }}</span>
+              <span class="precio-actual">{{ producto.precio_actual|cop }}</span>
+              <span class="ahorro">Ahorras {{ producto.ahorro|cop }} ({{ producto.descuento_porcentaje }}%)</span>
+            {% else %}
+              <span class="precio-actual">{{ producto.precio|cop }}</span>
+            {% endif %}
+          </div>
+
+          <p class="detalle-disponibilidad stock-{{ producto.stock_estado }}">
+            {% if producto.stock == 0 %}
+              ● Agotado temporalmente
+            {% elif producto.stock <= umbral_stock %}
+              ● Últimas {{ producto.stock }} unidades disponibles
+            {% else %}
+              ● Disponible · {{ producto.stock }} unidades en stock
+            {% endif %}
+          </p>
+
+          <p class="detalle-descripcion">{{ producto.descripcion }}</p>
+
+          {% if producto.disponible %}
+            <form class="detalle-compra" method="post" action="{% url 'pedidos:agregar' producto.id %}">
+              {% csrf_token %}
+              <label for="cantidad">Cantidad</label>
+              <input type="number" id="cantidad" name="cantidad" value="1" min="1" max="{{ producto.stock }}" inputmode="numeric">
+              <button class="button" type="submit">Agregar al carrito</button>
+            </form>
+          {% else %}
+            <div class="callout warning">Este producto está agotado. Escríbenos por WhatsApp para avisarte cuando llegue.</div>
+          {% endif %}
+
+          <div class="detalle-beneficios">
+            <div><span>🚚</span><p><strong>Envío gratis</strong><br>Desde {{ envio_gratis_desde|cop }}</p></div>
+            <div><span>🛡️</span><p><strong>Garantía</strong><br>{{ producto.garantia_meses }} meses</p></div>
+            <div><span>↩️</span><p><strong>Devolución</strong><br>Hasta 5 días hábiles</p></div>
+          </div>
+
+          <a class="enlace-whatsapp" href="https://wa.me/{{ whatsapp_numero }}?text={{ whatsapp_texto }}" target="_blank" rel="noopener">
+            ¿Tienes dudas? Consulta este producto por WhatsApp →
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid-x grid-margin-x detalle-inferior">
+      <div class="cell small-12 large-7">
+        <div class="panel-sonora">
+          <h2>Descripción y especificaciones</h2>
+          <p>{{ producto.descripcion }}</p>
+          <table class="tabla tabla-especs">
+            <tbody>
+              <tr><th>Marca</th><td>{{ producto.marca.nombre }}</td></tr>
+              <tr><th>Categoría</th><td>{{ producto.categoria.nombre }}</td></tr>
+              <tr><th>Referencia</th><td>{{ producto.sku|default:producto.slug }}</td></tr>
+              {% if producto.potencia_w and producto.potencia_w != "—" %}<tr><th>Potencia</th><td>{{ producto.potencia_w }}</td></tr>{% endif %}
+              {% if producto.impedancia_ohm and producto.impedancia_ohm != "—" %}<tr><th>Impedancia</th><td>{{ producto.impedancia_ohm }}</td></tr>{% endif %}
+              {% if producto.conectividad and producto.conectividad != "—" %}<tr><th>Conectividad</th><td>{{ producto.conectividad }}</td></tr>{% endif %}
+              <tr><th>Garantía</th><td>{{ producto.garantia_meses }} meses</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="cell small-12 large-5">
+        <div class="panel-sonora">
+          <h2>Garantía y devoluciones</h2>
+          <p>Todos nuestros equipos cuentan con garantía directa de {{ producto.garantia_meses }} meses por defectos de fabricación.</p>
+          <p>Si el producto no corresponde a lo que pediste, puedes solicitar el cambio dentro de los 5 días hábiles siguientes a la entrega.</p>
+          <div class="panel-enlaces">
+            <a href="{% url 'paginas:garantia' %}">Política de garantía →</a>
+            <a href="{% url 'paginas:devoluciones' %}">Política de devoluciones →</a>
+            <a href="{% url 'paginas:faq' %}">Preguntas frecuentes →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% if relacionados %}
+<section class="seccion seccion-alt">
+  <div class="grid-container">
+    <div class="seccion-encabezado">
+      <div><p class="eyebrow">TAMBIÉN TE PUEDE INTERESAR</p><h2>Productos relacionados</h2></div>
+      <a class="enlace-flecha" href="{% url 'catalogo:lista' %}?categoria={{ producto.categoria.slug }}">Ver categoría →</a>
+    </div>
+    <div class="grid-x grid-margin-x small-up-1 medium-up-2 large-up-4">
+      {% for relacionado in relacionados %}
+        <div class="cell">{% include "partials/producto_card.html" with producto=relacionado %}</div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+{% endblock %}

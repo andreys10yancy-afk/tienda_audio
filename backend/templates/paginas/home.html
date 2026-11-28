@@ -1,0 +1,168 @@
+{% extends "base.html" %}
+{% load static %}
+{% load cop %}
+
+{% block titulo %}SONORA · Tienda de equipos de audio en Colombia{% endblock %}
+
+{% block contenido %}
+<section class="hero">
+  <div class="grid-container">
+    <div class="grid-x grid-margin-x align-middle hero-grid">
+      <div class="cell small-12 large-6">
+        <p class="eyebrow">ESTUDIO · ESCENARIO · CREACIÓN</p>
+        <h1>El sonido que<br><span>tu proyecto merece.</span></h1>
+        <p class="hero-copy">Interfaces, micrófonos, monitores, audífonos, controladores MIDI y accesorios seleccionados para que suenes como imaginas.</p>
+        <div class="hero-acciones">
+          <a class="button large" href="{% url 'catalogo:lista' %}">Explorar catálogo</a>
+          <a class="button large hollow" href="{% url 'catalogo:ofertas' %}">Ver ofertas</a>
+        </div>
+        <div class="hero-datos">
+          <div><strong>{{ categorias|length }}</strong><span>categorías</span></div>
+          <div><strong>12</strong><span>marcas</span></div>
+          <div><strong>30+</strong><span>equipos</span></div>
+          <div><strong>12</strong><span>meses de garantía</span></div>
+        </div>
+      </div>
+      <div class="cell small-12 large-6">
+        <div class="hero-visual">
+          <div class="hero-onda" aria-hidden="true">
+            <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+          </div>
+          <img src="{% static 'img/categorias/interfaces-de-audio.svg' %}" alt="Interfaz de audio de estudio" class="hero-imagen">
+          <div class="hero-etiqueta">
+            <span class="punto-verde"></span>
+            <span>Asesoría personalizada por WhatsApp</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="franja-confianza">
+  <div class="grid-container">
+    <div class="grid-x grid-margin-x small-up-2 medium-up-4">
+      <div class="cell confianza-item">
+        <span class="confianza-icono">🚚</span>
+        <div><strong>Envío gratis</strong><small>Desde {{ envio_gratis_desde|cop }}</small></div>
+      </div>
+      <div class="cell confianza-item">
+        <span class="confianza-icono">🛡️</span>
+        <div><strong>Garantía real</strong><small>Hasta 12 meses</small></div>
+      </div>
+      <div class="cell confianza-item">
+        <span class="confianza-icono">💳</span>
+        <div><strong>Pago simulado</strong><small>Tarjeta, PSE o contraentrega</small></div>
+      </div>
+      <div class="cell confianza-item">
+        <span class="confianza-icono">🎧</span>
+        <div><strong>Asesoría experta</strong><small>Te ayudamos a elegir</small></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="seccion">
+  <div class="grid-container">
+    <div class="seccion-encabezado">
+      <div>
+        <p class="eyebrow">EXPLORA POR CATEGORÍA</p>
+        <h2>Todo lo que necesitas para tu cadena de audio</h2>
+      </div>
+      <a class="enlace-flecha" href="{% url 'catalogo:lista' %}">Ver todo el catálogo →</a>
+    </div>
+    <div class="grid-x grid-margin-x small-up-1 medium-up-2 large-up-3 categorias-grid">
+      {% for categoria in categorias %}
+        <div class="cell">
+          <a class="categoria-card" href="{% url 'catalogo:lista' %}?categoria={{ categoria.slug }}">
+            <div class="categoria-icono" aria-hidden="true">{{ categoria.icono }}</div>
+            <div class="categoria-info">
+              <h3>{{ categoria.nombre }}</h3>
+              <p>{{ categoria.descripcion }}</p>
+              <span class="categoria-total">{{ categoria.total }} producto{{ categoria.total|pluralize }}</span>
+            </div>
+            <span class="categoria-flecha" aria-hidden="true">→</span>
+          </a>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% if destacados %}
+<section class="seccion seccion-alt">
+  <div class="grid-container">
+    <div class="seccion-encabezado">
+      <div>
+        <p class="eyebrow">SELECCIÓN SONORA</p>
+        <h2>Productos destacados</h2>
+        <p class="seccion-sub">Los equipos que más recomiendan nuestros asesores.</p>
+      </div>
+      <a class="enlace-flecha" href="{% url 'catalogo:lista' %}">Ver catálogo completo →</a>
+    </div>
+    <div class="grid-x grid-margin-x small-up-1 medium-up-2 large-up-4">
+      {% for producto in destacados %}
+        <div class="cell">{% include "partials/producto_card.html" with producto=producto %}</div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+{% if ofertas %}
+<section class="seccion">
+  <div class="grid-container">
+    <div class="banner-ofertas">
+      <div>
+        <p class="eyebrow">PRECIOS QUE SUENAN BIEN</p>
+        <h2>Ofertas del mes</h2>
+        <p>Descuentos vigentes en equipos seleccionados, con stock limitado.</p>
+        <a class="button" href="{% url 'catalogo:ofertas' %}">Ver todas las ofertas</a>
+      </div>
+      <div class="banner-ofertas-dato">
+        <span>Hasta</span>
+        <strong>{{ descuento_max }}%</strong>
+        <span>de descuento</span>
+      </div>
+    </div>
+    <div class="grid-x grid-margin-x small-up-1 medium-up-2 large-up-4">
+      {% for producto in ofertas %}
+        <div class="cell">{% include "partials/producto_card.html" with producto=producto %}</div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<section class="seccion seccion-marcas">
+  <div class="grid-container">
+    <p class="eyebrow texto-centro">MARCAS QUE TRABAJAMOS</p>
+    <div class="marcas-strip">
+      {% for marca in marcas %}<span>{{ marca.nombre }}</span>{% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="seccion">
+  <div class="grid-container">
+    <div class="grid-x grid-margin-x align-middle cta-grid">
+      <div class="cell small-12 large-7">
+        <p class="eyebrow">¿NO SABES QUÉ ELEGIR?</p>
+        <h2>Armamos tu estudio contigo</h2>
+        <p class="cta-copy">Cuéntanos qué quieres grabar, cuál es tu presupuesto y te recomendamos la interfaz, el micrófono y los monitores que mejor se adaptan. Sin compromiso.</p>
+        <div class="hero-acciones">
+          <a class="button" href="https://wa.me/{{ whatsapp_numero }}?text={{ whatsapp_mensaje|urlencode }}" target="_blank" rel="noopener">Escribir por WhatsApp</a>
+          <a class="button hollow" href="{% url 'paginas:contacto' %}">Enviar un mensaje</a>
+        </div>
+      </div>
+      <div class="cell small-12 large-5">
+        <div class="pasos">
+          <div class="paso"><span>1</span><div><strong>Cuéntanos tu proyecto</strong><p>Grabación, podcast, streaming o producción musical.</p></div></div>
+          <div class="paso"><span>2</span><div><strong>Recibe una recomendación</strong><p>Equipos compatibles y ajustados a tu presupuesto.</p></div></div>
+          <div class="paso"><span>3</span><div><strong>Compra y recibe</strong><p>Checkout simulado, factura PDF y seguimiento del pedido.</p></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

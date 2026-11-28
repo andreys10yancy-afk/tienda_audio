@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+
+{% block titulo %}Página no encontrada · SONORA{% endblock %}
+
+{% block contenido %}
+<section class="seccion seccion-404">
+  <div class="grid-container">
+    <div class="error-404">
+      <p class="error-codigo">404</p>
+      <h1>Esta página se quedó sin señal</h1>
+      <p>No encontramos lo que buscabas. Puede que el enlace esté roto o que el producto ya no esté disponible.</p>
+      <div class="hero-acciones">
+        <a class="button" href="{% url 'paginas:home' %}">Volver al inicio</a>
+        <a class="button hollow" href="{% url 'catalogo:lista' %}">Explorar catálogo</a>
+      </div>
+      <p class="error-ayuda">¿Necesitas ayuda? <a href="{% url 'paginas:contacto' %}">Escríbenos</a> o consúltanos por WhatsApp.</p>
+    </div>
+  </div>
+</section>
+{% endblock %}

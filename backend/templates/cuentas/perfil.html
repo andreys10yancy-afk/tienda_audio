@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+
+{% block titulo %}Mi perfil · SONORA{% endblock %}
+
+{% block contenido %}
+<section class="pagina-cabecera">
+  <div class="grid-container">
+    <nav class="migas" aria-label="Ruta de navegación">
+      <a href="{% url 'paginas:home' %}">Inicio</a><span>/</span><span>Mi perfil</span>
+    </nav>
+    <div class="cabecera-fila">
+      <div>
+        <h1>Mi perfil</h1>
+        <p>{{ user.get_full_name|default:user.username }} · {{ perfil.get_rol_display }}</p>
+      </div>
+      <div class="perfil-acciones">
+        <a class="button small hollow" href="{% url 'pedidos:mis_pedidos' %}">Mis pedidos</a>
+        <a class="button small hollow" href="{% url 'cuentas:password' %}">Cambiar contraseña</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="seccion">
+  <div class="grid-container">
+    <form method="post" novalidate>
+      {% csrf_token %}
+      <div class="grid-x grid-margin-x">
+        <div class="cell small-12 large-7">
+          <div class="panel-sonora">
+            <h2>Datos personales</h2>
+            <div class="grid-x grid-margin-x">
+              <div class="cell small-12 medium-6">{% include "partials/campo.html" with campo=datos_form.first_name %}</div>
+              <div class="cell small-12 medium-6">{% include "partials/campo.html" with campo=datos_form.last_name %}</div>
+              <div class="cell small-12">{% include "partials/campo.html" with campo=datos_form.email %}</div>
+            </div>
+          </div>
+          <div class="panel-sonora">
+            <h2>Datos de envío</h2>
+            <div class="grid-x grid-margin-x">
+              <div class="cell small-12 medium-6">{% include "partials/campo.html" with campo=perfil_form.telefono %}</div>
+              <div class="cell small-12 medium-6">{% include "partials/campo.html" with campo=perfil_form.ciudad %}</div>
+              <div class="cell small-12">{% include "partials/campo.html" with campo=perfil_form.direccion %}</div>
+              <div class="cell small-12 medium-6">{% include "partials/campo.html" with campo=perfil_form.departamento %}</div>
+            </div>
+          </div>
+          <button class="button large" type="submit">Guardar cambios</button>
+        </div>
+        <aside class="cell small-12 large-5">
+          <div class="panel-sonora">
+            <h2>Tu cuenta</h2>
+            <p><strong>Usuario:</strong> {{ user.username }}</p>
+            <p><strong>Rol:</strong> {{ perfil.get_rol_display }}</p>
+            <p><strong>Miembro desde:</strong> {{ user.date_joined|date:"d M Y" }}</p>
+            <p class="resumen-nota">Los datos de envío se usan para prellenar el checkout. Puedes cambiarlos en cada compra.</p>
+            {% if user.is_staff or user.is_superuser %}
+              <a class="button expanded hollow" href="{% url 'panel:dashboard' %}">Ir al panel de gestión</a>
+            {% endif %}
+            <a class="button expanded hollow" href="{% url 'pedidos:mis_pedidos' %}">Ver mis pedidos</a>
+          </div>
+        </aside>
+      </div>
+    </form>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,96 @@
+{% extends "base.html" %}
+{% load cop %}
+
+{% block titulo %}Carrito de compras · SONORA{% endblock %}
+
+{% block contenido %}
+<section class="pagina-cabecera">
+  <div class="grid-container">
+    <nav class="migas" aria-label="Ruta de navegación">
+      <a href="{% url 'paginas:home' %}">Inicio</a><span>/</span><span>Carrito</span>
+    </nav>
+    <h1>Tu carrito</h1>
+    <p>Revisa los productos, ajusta cantidades y continúa con el checkout.</p>
+  </div>
+</section>
+
+<section class="seccion">
+  <div class="grid-container">
+    {% if items %}
+      <div class="grid-x grid-margin-x carrito-grid">
+        <div class="cell small-12 large-8">
+          <div class="carrito-lista">
+            {% for item in items %}
+              <article class="carrito-item">
+                <a class="carrito-imagen" href="{{ item.producto.get_absolute_url }}">
+                  <img src="{{ item.producto.imagen_url }}" alt="{{ item.producto.nombre }}">
+                </a>
+                <div class="carrito-datos">
+                  <p class="producto-marca">{{ item.producto.marca.nombre }}</p>
+                  <h2><a href="{{ item.producto.get_absolute_url }}">{{ item.producto.nombre }}</a></h2>
+                  <p class="carrito-precio-unitario">{{ item.producto.precio_actual|cop }} c/u</p>
+                  {% if item.excede_stock %}
+                    <p class="form-error is-visible">Solo quedan {{ item.producto.stock }} unidades. Ajusta la cantidad.</p>
+                  {% elif item.producto.stock <= umbral_stock %}
+                    <p class="producto-stock stock-bajo">Últimas {{ item.producto.stock }} unidades</p>
+                  {% endif %}
+                </div>
+                <form class="carrito-cantidad" method="post" action="{% url 'pedidos:actualizar' item.producto.id %}">
+                  {% csrf_token %}
+                  <label class="show-for-sr" for="cantidad-{{ item.producto.id }}">Cantidad de {{ item.producto.nombre }}</label>
+                  <input type="number" id="cantidad-{{ item.producto.id }}" name="cantidad" value="{{ item.cantidad }}" min="1" max="{{ item.producto.stock }}" inputmode="numeric">
+                  <button class="button small hollow" type="submit">Actualizar</button>
+                </form>
+                <div class="carrito-subtotal">
+                  <span>{{ item.subtotal|cop }}</span>
+                  <form method="post" action="{% url 'pedidos:eliminar' item.producto.id %}">
+                    {% csrf_token %}
+                    <button class="enlace-peligro" type="submit">Eliminar</button>
+                  </form>
+                </div>
+              </article>
+            {% endfor %}
+          </div>
+          <div class="carrito-acciones">
+            <a class="button hollow" href="{% url 'catalogo:lista' %}">← Seguir comprando</a>
+            <form method="post" action="{% url 'pedidos:vaciar' %}">
+              {% csrf_token %}
+              <button class="enlace-peligro" type="submit">Vaciar carrito</button>
+            </form>
+          </div>
+        </div>
+
+        <aside class="cell small-12 large-4">
+          <div class="resumen-compra">
+            <h2>Resumen del pedido</h2>
+            <div class="resumen-fila"><span>Subtotal</span><strong>{{ subtotal|cop }}</strong></div>
+            <div class="resumen-fila"><span>Envío</span><strong>{% if envio == 0 %}Gratis{% else %}{{ envio|cop }}{% endif %}</strong></div>
+            {% if faltante_envio_gratis > 0 %}
+              <p class="resumen-aviso">Te faltan {{ faltante_envio_gratis|cop }} para obtener envío gratis.</p>
+              <div class="barra-progreso"><span style="width: {% widthratio subtotal envio_gratis_desde 100 %}%"></span></div>
+            {% else %}
+              <p class="resumen-ok">¡Tienes envío gratis!</p>
+            {% endif %}
+            <div class="resumen-total"><span>Total</span><strong>{{ total|cop }}</strong></div>
+            <p class="resumen-nota">Precios en pesos colombianos con IVA incluido.</p>
+            {% if user.is_authenticated %}
+              <a class="button expanded large" href="{% url 'pedidos:checkout' %}">Continuar al checkout</a>
+            {% else %}
+              <a class="button expanded large" href="{% url 'cuentas:login' %}?next={% url 'pedidos:checkout' %}">Ingresar y comprar</a>
+              <p class="resumen-nota texto-centro">¿No tienes cuenta? <a href="{% url 'cuentas:registro' %}">Regístrate aquí</a>.</p>
+            {% endif %}
+            <div class="pagos-mini"><span>VISA</span><span>Mastercard</span><span>PSE</span><span>Contraentrega</span></div>
+          </div>
+        </aside>
+      </div>
+    {% else %}
+      <div class="estado-vacio">
+        <span class="estado-vacio-icono">🛒</span>
+        <h2>Tu carrito está vacío</h2>
+        <p>Explora el catálogo y agrega los equipos que necesitas para tu estudio.</p>
+        <a class="button" href="{% url 'catalogo:lista' %}">Ir al catálogo</a>
+      </div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

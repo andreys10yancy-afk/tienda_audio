@@ -1,0 +1,30 @@
+Hola {{ pedido.nombre_envio }},
+
+¡Gracias por comprar en SONORA! Tu pedido {{ pedido.numero }} fue registrado correctamente.
+
+RESUMEN DEL PEDIDO
+------------------
+{% for detalle in pedido.detalles.all %}{{ detalle.cantidad }} x {{ detalle.nombre_producto }} — $ {{ detalle.subtotal|floatformat:0 }}
+{% endfor %}
+Subtotal: $ {{ pedido.subtotal|floatformat:0 }}
+Envío: {% if pedido.envio == 0 %}Gratis{% else %}$ {{ pedido.envio|floatformat:0 }}{% endif %}
+Total: $ {{ pedido.total|floatformat:0 }}
+
+Método de pago: {{ pedido.get_metodo_pago_display }}
+Estado actual: {{ pedido.get_estado_display }}
+
+DATOS DE ENVÍO
+--------------
+{{ pedido.nombre_envio }}
+{{ pedido.direccion }}
+{{ pedido.ciudad }}, {{ pedido.departamento }}{% if pedido.codigo_postal %} · CP {{ pedido.codigo_postal }}{% endif %}
+Teléfono: {{ pedido.telefono }}
+Correo: {{ pedido.email_envio }}
+
+Consulta tu pedido: {{ enlace_pedido }}
+Descarga tu factura: {{ enlace_factura }}
+
+Recuerda que este es un proyecto académico: el pago es simulado y no se realizó ningún cobro real.
+
+Gracias por elegir SONORA.
+Equipo SONORA · ventas@sonora.com.co

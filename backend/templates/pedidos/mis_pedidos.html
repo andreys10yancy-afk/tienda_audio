@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% load cop %}
+
+{% block titulo %}Mis pedidos · SONORA{% endblock %}
+
+{% block contenido %}
+<section class="pagina-cabecera">
+  <div class="grid-container">
+    <nav class="migas" aria-label="Ruta de navegación">
+      <a href="{% url 'paginas:home' %}">Inicio</a><span>/</span><span>Mis pedidos</span>
+    </nav>
+    <div class="cabecera-fila">
+      <div><h1>Mis pedidos</h1><p>Consulta el estado, descarga tus facturas y revisa el historial.</p></div>
+      <a class="button hollow" href="{% url 'catalogo:lista' %}">Seguir comprando</a>
+    </div>
+  </div>
+</section>
+
+<section class="seccion">
+  <div class="grid-container">
+    {% if pedidos %}
+      <div class="pedidos-lista">
+        {% for pedido in pedidos %}
+          <article class="pedido-card">
+            <div class="pedido-card-cabecera">
+              <div>
+                <p class="pedido-numero">{{ pedido.numero }}</p>
+                <p class="pedido-fecha">{{ pedido.creado_en|date:"d M Y · H:i" }}</p>
+              </div>
+              <span class="estado-badge estado-{{ pedido.estado }}">{{ pedido.get_estado_display }}</span>
+            </div>
+            <div class="pedido-card-cuerpo">
+              <div class="pedido-productos">
+                {% for detalle in pedido.detalles.all|slice:":3" %}
+                  <span>{{ detalle.cantidad }} × {{ detalle.nombre_producto }}</span>
+                {% endfor %}
+                {% if pedido.detalles.count > 3 %}<span>+{{ pedido.detalles.count|add:"-3" }} más</span>{% endif %}
+              </div>
+              <div class="pedido-total"><span>Total</span><strong>{{ pedido.total|cop }}</strong></div>
+            </div>
+            <div class="pedido-card-acciones">
+              <a class="button small" href="{% url 'pedidos:detalle' pedido.numero %}">Ver detalle</a>
+              <a class="button small hollow" href="{% url 'pedidos:factura' pedido.numero %}">Factura PDF</a>
+              {% if pedido.puede_cancelar %}
+                <form method="post" action="{% url 'pedidos:cancelar' pedido.numero %}">
+                  {% csrf_token %}
+                  <button class="enlace-peligro" type="submit">Cancelar pedido</button>
+                </form>
+              {% endif %}
+            </div>
+          </article>
+        {% endfor %}
+      </div>
+    {% else %}
+      <div class="estado-vacio">
+        <span class="estado-vacio-icono">📦</span>
+        <h2>Todavía no tienes pedidos</h2>
+        <p>Cuando completes una compra, aquí podrás ver su estado y descargar la factura.</p>
+        <a class="button" href="{% url 'catalogo:lista' %}">Explorar catálogo</a>
+      </div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

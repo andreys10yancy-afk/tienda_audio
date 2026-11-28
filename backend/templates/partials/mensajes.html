@@ -1,0 +1,10 @@
+{% if messages %}
+  <div class="grid-container contenedor-mensajes" aria-live="polite">
+    {% for message in messages %}
+      <div class="callout {{ message.tags }}" data-closable>
+        <p>{{ message }}</p>
+        <button class="close-button" type="button" aria-label="Cerrar mensaje" data-close>&times;</button>
+      </div>
+    {% endfor %}
+  </div>
+{% endif %}

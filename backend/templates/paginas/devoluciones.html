@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+
+{% block titulo %}Política de devoluciones · SONORA{% endblock %}
+
+{% block contenido %}
+<section class="pagina-cabecera">
+  <div class="grid-container">
+    <nav class="migas" aria-label="Ruta de navegación">
+      <a href="{% url 'paginas:home' %}">Inicio</a><span>/</span><span>Devoluciones</span>
+    </nav>
+    <h1>Política de devoluciones</h1>
+    <p>Queremos que el equipo que recibas sea exactamente el que necesitas.</p>
+  </div>
+</section>
+
+<section class="seccion">
+  <div class="grid-container legal-grid">
+    <article class="panel-sonora legal-contenido">
+      <h2>1. Plazo</h2>
+      <p>Puedes solicitar la devolución dentro de los <strong>5 días hábiles</strong> siguientes a la entrega del pedido. Las solicitudes recibidas después de ese plazo se gestionan como garantía, sujetas a revisión técnica.</p>
+
+      <h2>2. Condiciones</h2>
+      <ul class="lista-check">
+        <li>El producto debe estar sin uso, en perfecto estado y con todos sus accesorios.</li>
+        <li>Debe conservar el empaque original, manuales y etiquetas.</li>
+        <li>Debes presentar el número de pedido o la factura PDF.</li>
+        <li>Los productos personalizados o usados no aplican para devolución por cambio de opinión.</li>
+      </ul>
+
+      <h2>3. Cómo solicitar una devolución</h2>
+      <ol class="lista-numerada">
+        <li>Escribe a <strong>ventas@sonora.com.co</strong> o por WhatsApp indicando el número de pedido.</li>
+        <li>Explica el motivo de la devolución y adjunta fotos del producto y su empaque.</li>
+        <li>Te confirmaremos si la solicitud aplica y coordinaremos la recogida.</li>
+        <li>Al recibir y revisar el producto, procesaremos el cambio o la devolución simulada del valor.</li>
+      </ol>
+
+      <h2>4. Costos de envío</h2>
+      <p>Si la devolución se debe a un error nuestro (producto equivocado, defectuoso o incompleto), asumimos el costo del transporte. Si es por cambio de opinión, el costo de recogida corre por cuenta del cliente.</p>
+
+      <h2>5. Reembolsos</h2>
+      <p>Al tratarse de una tienda académica con pagos simulados, los reembolsos también son simulados: se registran en el sistema y se reflejan en el estado del pedido. No se realizan transferencias de dinero real.</p>
+
+      <div class="callout warning">
+        <strong>Recuerda:</strong> este sitio es un proyecto universitario. El flujo de devoluciones está implementado para demostrar el proceso, no para operar comercialmente.
+      </div>
+    </article>
+
+    <aside class="cell legal-lateral">
+      <div class="panel-sonora">
+        <h2>Enlaces útiles</h2>
+        <div class="panel-enlaces">
+          <a href="{% url 'paginas:garantia' %}">Política de garantía →</a>
+          <a href="{% url 'paginas:faq' %}">Preguntas frecuentes →</a>
+          <a href="{% url 'paginas:contacto' %}">Contactar a SONORA →</a>
+          <a href="{% url 'pedidos:mis_pedidos' %}">Ver mis pedidos →</a>
+        </div>
+      </div>
+      <div class="panel-sonora">
+        <h2>Checklist</h2>
+        <ul class="lista-check">
+          <li>Producto sin uso.</li>
+          <li>Empaque original.</li>
+          <li>Todos los accesorios.</li>
+          <li>Factura o número de pedido.</li>
+        </ul>
+      </div>
+    </aside>
+  </div>
+</section>
+{% endblock %}

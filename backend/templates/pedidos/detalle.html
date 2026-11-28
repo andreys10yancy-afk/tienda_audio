@@ -1,0 +1,103 @@
+{% extends "base.html" %}
+{% load cop %}
+
+{% block titulo %}Pedido {{ pedido.numero }} · SONORA{% endblock %}
+
+{% block contenido %}
+<section class="pagina-cabecera">
+  <div class="grid-container">
+    <nav class="migas" aria-label="Ruta de navegación">
+      <a href="{% url 'paginas:home' %}">Inicio</a><span>/</span>
+      <a href="{% url 'pedidos:mis_pedidos' %}">Mis pedidos</a><span>/</span>
+      <span>{{ pedido.numero }}</span>
+    </nav>
+    <div class="cabecera-fila">
+      <div>
+        <h1>Pedido {{ pedido.numero }}</h1>
+        <p>Realizado el {{ pedido.creado_en|date:"d \d\e F \d\e Y, H:i" }} · Factura {{ pedido.numero_factura }}</p>
+      </div>
+      <span class="estado-badge estado-{{ pedido.estado }}">{{ pedido.get_estado_display }}</span>
+    </div>
+  </div>
+</section>
+
+<section class="seccion">
+  <div class="grid-container">
+    <div class="grid-x grid-margin-x">
+      <div class="cell small-12 large-8">
+        <div class="panel-sonora">
+          <h2>Productos</h2>
+          <div class="tabla-scroll">
+            <table class="tabla">
+              <thead><tr><th>Producto</th><th>Precio</th><th>Cantidad</th><th>Subtotal</th></tr></thead>
+              <tbody>
+                {% for detalle in pedido.detalles.all %}
+                  <tr>
+                    <td>
+                      <div class="tabla-producto">
+                        <img src="{{ detalle.producto.imagen_url }}" alt="{{ detalle.nombre_producto }}">
+                        <div><strong>{{ detalle.nombre_producto }}</strong><small>{{ detalle.producto.marca.nombre }}</small></div>
+                      </div>
+                    </td>
+                    <td>{{ detalle.precio_unitario|cop }}</td>
+                    <td>{{ detalle.cantidad }}</td>
+                    <td>{{ detalle.subtotal|cop }}</td>
+                  </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+          <div class="totales">
+            <div class="resumen-fila"><span>Subtotal</span><strong>{{ pedido.subtotal|cop }}</strong></div>
+            <div class="resumen-fila"><span>Envío</span><strong>{% if pedido.envio == 0 %}Gratis{% else %}{{ pedido.envio|cop }}{% endif %}</strong></div>
+            <div class="resumen-total"><span>Total</span><strong>{{ pedido.total|cop }}</strong></div>
+          </div>
+        </div>
+
+        <div class="panel-sonora">
+          <h2>Historial del pedido</h2>
+          <ol class="timeline">
+            {% for paso in pedido.historial.all %}
+              <li>
+                <span class="timeline-punto"></span>
+                <div>
+                  <strong>{{ paso.get_estado_display }}</strong>
+                  <small>{{ paso.creado_en|date:"d M Y · H:i" }}</small>
+                  {% if paso.nota %}<p>{{ paso.nota }}</p>{% endif %}
+                </div>
+              </li>
+            {% empty %}
+              <li><span class="timeline-punto"></span><div><strong>Pedido creado</strong><small>{{ pedido.creado_en|date:"d M Y · H:i" }}</small></div></li>
+            {% endfor %}
+          </ol>
+        </div>
+      </div>
+
+      <aside class="cell small-12 large-4">
+        <div class="panel-sonora">
+          <h2>Datos de envío</h2>
+          <p><strong>{{ pedido.nombre_envio }}</strong></p>
+          <p>{{ pedido.direccion }}<br>{{ pedido.ciudad }}, {{ pedido.departamento }}{% if pedido.codigo_postal %} · CP {{ pedido.codigo_postal }}{% endif %}</p>
+          <p>{{ pedido.telefono }}<br>{{ pedido.email_envio }}</p>
+          {% if pedido.notas %}<p class="resumen-nota">Notas: {{ pedido.notas }}</p>{% endif %}
+        </div>
+
+        <div class="panel-sonora">
+          <h2>Pago</h2>
+          <p>{{ pedido.get_metodo_pago_display }}</p>
+          {% if pedido.tarjeta_ultimos4 %}<p class="resumen-nota">Tarjeta terminada en {{ pedido.tarjeta_ultimos4 }}.</p>{% endif %}
+          <p class="resumen-nota">Pago simulado: no se realizó ningún cobro real.</p>
+          <a class="button expanded" href="{% url 'pedidos:factura' pedido.numero %}">Descargar factura PDF</a>
+          {% if pedido.puede_cancelar %}
+            <form method="post" action="{% url 'pedidos:cancelar' pedido.numero %}">
+              {% csrf_token %}
+              <button class="button expanded hollow" type="submit">Cancelar pedido</button>
+            </form>
+          {% endif %}
+          <a class="enlace-flecha" href="{% url 'pedidos:mis_pedidos' %}">← Volver a mis pedidos</a>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,58 @@
+{% extends "panel/base.html" %}
+{% load cop %}
+
+{% block titulo %}Pedidos · SONORA{% endblock %}
+
+{% block panel %}
+<div class="panel-cabecera">
+  <div>
+    <p class="eyebrow">OPERACIÓN</p>
+    <h1>Pedidos</h1>
+    <p>{{ total }} pedido{{ total|pluralize }} registrado{{ total|pluralize }}.</p>
+  </div>
+</div>
+
+<form class="panel-filtros" method="get">
+  <div class="grid-x grid-margin-x">
+    <div class="cell small-12 medium-5">
+      <label class="show-for-sr" for="o-q">Buscar</label>
+      <input type="search" id="o-q" name="q" value="{{ filtros.q }}" placeholder="Número, cliente o correo">
+    </div>
+    <div class="cell small-8 medium-4">
+      <label class="show-for-sr" for="o-estado">Estado</label>
+      <select id="o-estado" name="estado">
+        <option value="">Todos los estados</option>
+        {% for valor, etiqueta in estados %}
+          <option value="{{ valor }}" {% if filtros.estado == valor %}selected{% endif %}>{{ etiqueta }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="cell small-4 medium-3">
+      <button class="button expanded" type="submit">Filtrar</button>
+    </div>
+  </div>
+</form>
+
+<div class="panel-sonora">
+  <div class="tabla-scroll">
+    <table class="tabla tabla-panel">
+      <thead><tr><th>Pedido</th><th>Cliente</th><th>Fecha</th><th>Estado</th><th>Total</th><th></th></tr></thead>
+      <tbody>
+        {% for pedido in page_obj %}
+          <tr>
+            <td><a href="{% url 'panel:pedido_detalle' pedido.numero %}">{{ pedido.numero }}</a><br><small>{{ pedido.total_unidades }} unidad{{ pedido.total_unidades|pluralize }}</small></td>
+            <td>{{ pedido.cliente.get_full_name|default:pedido.cliente.username }}<br><small>{{ pedido.cliente.email }}</small></td>
+            <td>{{ pedido.creado_en|date:"d M Y" }}<br><small>{{ pedido.creado_en|date:"H:i" }}</small></td>
+            <td><span class="estado-badge estado-{{ pedido.estado }}">{{ pedido.get_estado_display }}</span></td>
+            <td>{{ pedido.total|cop }}</td>
+            <td><a class="button tiny hollow" href="{% url 'panel:pedido_detalle' pedido.numero %}">Gestionar</a></td>
+          </tr>
+        {% empty %}
+          <tr><td colspan="6">No hay pedidos con esos filtros.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% include "partials/paginacion.html" %}
+</div>
+{% endblock %}

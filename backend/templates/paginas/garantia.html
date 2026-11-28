@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+
+{% block titulo %}Política de garantía · SONORA{% endblock %}
+
+{% block contenido %}
+<section class="pagina-cabecera">
+  <div class="grid-container">
+    <nav class="migas" aria-label="Ruta de navegación">
+      <a href="{% url 'paginas:home' %}">Inicio</a><span>/</span><span>Garantía</span>
+    </nav>
+    <h1>Política de garantía</h1>
+    <p>Respaldo claro para que compres con tranquilidad.</p>
+  </div>
+</section>
+
+<section class="seccion">
+  <div class="grid-container legal-grid">
+    <article class="panel-sonora legal-contenido">
+      <h2>1. Cobertura</h2>
+      <p>Todos los productos comercializados por SONORA cuentan con garantía por defectos de fabricación. El plazo se indica en la ficha de cada producto y puede ser de hasta 12 meses desde la fecha de entrega.</p>
+
+      <h2>2. Qué cubre la garantía</h2>
+      <ul class="lista-check">
+        <li>Fallos de funcionamiento no atribuibles al usuario.</li>
+        <li>Defectos de materiales o ensamblaje.</li>
+        <li>Problemas de conectividad o componentes electrónicos en condiciones normales de uso.</li>
+      </ul>
+
+      <h2>3. Qué no cubre</h2>
+      <ul class="lista-cruz">
+        <li>Daños por golpes, caídas, humedad, líquidos o sobrecarga eléctrica.</li>
+        <li>Intervenciones o reparaciones realizadas por terceros no autorizados.</li>
+        <li>Desgaste normal de consumibles (almohadillas, cables, filtros, etc.).</li>
+        <li>Uso del producto fuera de las condiciones indicadas por el fabricante.</li>
+      </ul>
+
+      <h2>4. Cómo solicitar la garantía</h2>
+      <ol class="lista-numerada">
+        <li>Escríbenos por WhatsApp o al correo <strong>ventas@sonora.com.co</strong> con el número de pedido.</li>
+        <li>Describe el problema y adjunta fotos o un video corto del equipo.</li>
+        <li>Nuestro equipo revisará el caso y te indicará si aplica revisión técnica, cambio o devolución.</li>
+        <li>Si se aprueba, coordinamos la recogida o el envío del producto.</li>
+      </ol>
+
+      <h2>5. Tiempos</h2>
+      <p>Respondemos solicitudes en un plazo de 24 a 48 horas hábiles. La revisión técnica puede tardar entre 5 y 15 días hábiles dependiendo del fabricante.</p>
+
+      <div class="callout primary">
+        <strong>Importante:</strong> conserva la factura PDF y el empaque original. Son la mejor evidencia para agilizar cualquier trámite de garantía.
+      </div>
+    </article>
+
+    <aside class="cell legal-lateral">
+      <div class="panel-sonora">
+        <h2>Ayuda rápida</h2>
+        <div class="panel-enlaces">
+          <a href="{% url 'paginas:devoluciones' %}">Política de devoluciones →</a>
+          <a href="{% url 'paginas:faq' %}">Preguntas frecuentes →</a>
+          <a href="{% url 'paginas:contacto' %}">Contactar a SONORA →</a>
+          <a href="{% url 'pedidos:mis_pedidos' %}">Ver mis pedidos →</a>
+        </div>
+      </div>
+      <div class="panel-sonora">
+        <h2>Ten a mano</h2>
+        <ul class="lista-check">
+          <li>Número de pedido o factura.</li>
+          <li>Descripción del fallo.</li>
+          <li>Fotos o video del producto.</li>
+          <li>Empaque y accesorios originales.</li>
+        </ul>
+      </div>
+    </aside>
+  </div>
+</section>
+{% endblock %}

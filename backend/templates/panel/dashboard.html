@@ -1,0 +1,96 @@
+{% extends "panel/base.html" %}
+{% load cop %}
+
+{% block titulo %}Panel de gestión · SONORA{% endblock %}
+
+{% block panel %}
+<div class="panel-cabecera">
+  <div>
+    <p class="eyebrow">PANEL DE GESTIÓN</p>
+    <h1>Resumen general</h1>
+    <p>Hola, {{ user.first_name|default:user.username }}. Este es el estado de la tienda hoy.</p>
+  </div>
+  <div class="panel-cabecera-acciones">
+    <a class="button small" href="{% url 'panel:producto_crear' %}">+ Nuevo producto</a>
+    <a class="button small hollow" href="{% url 'panel:pedidos' %}">Ver pedidos</a>
+  </div>
+</div>
+
+<div class="kpi-grid">
+  <div class="kpi-card">
+    <span class="kpi-icono">📦</span>
+    <div><small>Pedidos por gestionar</small><strong>{{ pedidos_pendientes }}</strong><span>pendientes, pagados o en preparación</span></div>
+  </div>
+  <div class="kpi-card">
+    <span class="kpi-icono">📅</span>
+    <div><small>Pedidos hoy</small><strong>{{ pedidos_hoy }}</strong><span>nuevos pedidos del día</span></div>
+  </div>
+  <div class="kpi-card">
+    <span class="kpi-icono">⚠️</span>
+    <div><small>Stock bajo</small><strong>{{ stock_bajo }}</strong><span>productos con {{ umbral_stock }} unidades o menos</span></div>
+  </div>
+  <div class="kpi-card kpi-destacado">
+    <span class="kpi-icono">💰</span>
+    <div><small>Ventas del mes</small><strong>{{ ventas_mes|cop }}</strong><span>pedidos pagados y posteriores</span></div>
+  </div>
+</div>
+
+<div class="grid-x grid-margin-x">
+  <div class="cell small-12 large-7">
+    <div class="panel-sonora">
+      <div class="panel-titulo-fila">
+        <h2>Últimos pedidos</h2>
+        <a class="enlace-flecha" href="{% url 'panel:pedidos' %}">Ver todos →</a>
+      </div>
+      <div class="tabla-scroll">
+        <table class="tabla">
+          <thead><tr><th>Pedido</th><th>Cliente</th><th>Estado</th><th>Total</th></tr></thead>
+          <tbody>
+            {% for pedido in ultimos_pedidos %}
+              <tr>
+                <td><a href="{% url 'panel:pedido_detalle' pedido.numero %}">{{ pedido.numero }}</a><br><small>{{ pedido.creado_en|date:"d M Y" }}</small></td>
+                <td>{{ pedido.cliente.get_full_name|default:pedido.cliente.username }}</td>
+                <td><span class="estado-badge estado-{{ pedido.estado }}">{{ pedido.get_estado_display }}</span></td>
+                <td>{{ pedido.total|cop }}</td>
+              </tr>
+            {% empty %}
+              <tr><td colspan="4">Todavía no hay pedidos.</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+  <div class="cell small-12 large-5">
+    <div class="panel-sonora">
+      <div class="panel-titulo-fila">
+        <h2>Alertas de stock</h2>
+        <a class="enlace-flecha" href="{% url 'panel:productos' %}?stock=bajo">Gestionar →</a>
+      </div>
+      {% if productos_stock_bajo %}
+        <ul class="lista-stock">
+          {% for producto in productos_stock_bajo %}
+            <li>
+              <div><strong>{{ producto.nombre }}</strong><small>{{ producto.marca.nombre }}</small></div>
+              <span class="stock-pill {% if producto.stock == 0 %}agotado{% else %}bajo{% endif %}">{{ producto.stock }} uds.</span>
+            </li>
+          {% endfor %}
+        </ul>
+      {% else %}
+        <p class="resumen-ok">Todo el inventario está por encima del umbral configurado.</p>
+      {% endif %}
+    </div>
+    <div class="panel-sonora">
+      <h2>Accesos rápidos</h2>
+      <div class="panel-enlaces">
+        <a href="{% url 'panel:productos' %}">Gestionar productos y stock →</a>
+        <a href="{% url 'panel:pedidos' %}?estado=pendiente">Pedidos pendientes →</a>
+        {% if user.is_superuser or user.perfil.rol == "admin" %}
+          <a href="{% url 'panel:estadisticas' %}">Ver estadísticas →</a>
+          <a href="{% url 'panel:usuarios' %}">Gestionar usuarios →</a>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

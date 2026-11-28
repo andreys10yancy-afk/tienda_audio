@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% block titulo %}Crear cuenta · SONORA{% endblock %}
+
+{% block contenido %}
+<section class="seccion auth-seccion">
+  <div class="grid-container">
+    <div class="auth-card auth-card-ancha">
+      <p class="eyebrow">ÚNETE A SONORA</p>
+      <h1>Crear cuenta</h1>
+      <p class="auth-copy">Registra tus datos para comprar, seguir tus pedidos y descargar tus facturas.</p>
+      <form method="post" novalidate>
+        {% csrf_token %}
+        {% if form.non_field_errors %}
+          <div class="callout alert">{% for error in form.non_field_errors %}<p>{{ error }}</p>{% endfor %}</div>
+        {% endif %}
+        <div class="grid-x grid-margin-x">
+          <div class="cell small-12 medium-6">{% include "partials/campo.html" with campo=form.first_name %}</div>
+          <div class="cell small-12 medium-6">{% include "partials/campo.html" with campo=form.last_name %}</div>
+          <div class="cell small-12 medium-6">{% include "partials/campo.html" with campo=form.username %}</div>
+          <div class="cell small-12 medium-6">{% include "partials/campo.html" with campo=form.email %}</div>
+          <div class="cell small-12 medium-6">{% include "partials/campo.html" with campo=form.telefono %}</div>
+          <div class="cell small-12 medium-6">{% include "partials/campo.html" with campo=form.password1 %}</div>
+          <div class="cell small-12 medium-6">{% include "partials/campo.html" with campo=form.password2 %}</div>
+        </div>
+        {% include "partials/campo.html" with campo=form.acepta_terminos %}
+        <button class="button expanded large" type="submit">Crear mi cuenta</button>
+      </form>
+      <p class="auth-enlace">¿Ya tienes cuenta? <a href="{% url 'cuentas:login' %}">Iniciar sesión</a></p>
+    </div>
+  </div>
+</section>
+{% endblock %}

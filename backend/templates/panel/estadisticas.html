@@ -1,0 +1,128 @@
+{% extends "panel/base.html" %}
+{% load cop %}
+
+{% block titulo %}Estadísticas · SONORA{% endblock %}
+
+{% block panel %}
+<div class="panel-cabecera">
+  <div>
+    <p class="eyebrow">ANALÍTICA</p>
+    <h1>Estadísticas de la tienda</h1>
+    <p>Ventas, productos más vendidos, comportamiento por categoría y alertas de inventario.</p>
+  </div>
+</div>
+
+<div class="kpi-grid">
+  <div class="kpi-card kpi-destacado">
+    <span class="kpi-icono">💰</span>
+    <div><small>Ventas históricas</small><strong>{{ total_ventas|cop }}</strong><span>pedidos pagados y posteriores</span></div>
+  </div>
+  <div class="kpi-card">
+    <span class="kpi-icono">📈</span>
+    <div><small>Ventas del mes</small><strong>{{ ventas_mes_actual|cop }}</strong><span>mes en curso</span></div>
+  </div>
+  <div class="kpi-card">
+    <span class="kpi-icono">🧾</span>
+    <div><small>Pedidos del mes</small><strong>{{ pedidos_mes_actual }}</strong><span>en todos los estados</span></div>
+  </div>
+  <div class="kpi-card">
+    <span class="kpi-icono">👥</span>
+    <div><small>Clientes registrados</small><strong>{{ clientes_total }}</strong><span>ticket promedio {{ ticket_promedio|cop }}</span></div>
+  </div>
+</div>
+
+<div class="grid-x grid-margin-x">
+  <div class="cell small-12 large-8">
+    <div class="panel-sonora">
+      <div class="panel-titulo-fila">
+        <h2>Ventas de los últimos 12 meses</h2>
+        <span class="panel-tag">COP</span>
+      </div>
+      <div class="grafico-barras-verticales" role="img" aria-label="Gráfico de ventas mensuales">
+        {% for punto in serie_meses %}
+          <div class="barra-columna" title="{{ punto.etiqueta }}: {{ punto.valor|floatformat:0 }}">
+            <span class="barra-valor">{{ punto.valor|floatformat:0 }}</span>
+            <div class="barra-pista">
+              <div class="barra-relleno" style="height: {% if punto.porcentaje < 2 %}2{% else %}{{ punto.porcentaje }}{% endif %}%"></div>
+            </div>
+            <span class="barra-etiqueta">{{ punto.etiqueta }}</span>
+          </div>
+        {% endfor %}
+      </div>
+      <p class="resumen-nota">El valor superior de cada barra está en pesos colombianos. La barra se escala frente al mes con mayores ventas.</p>
+    </div>
+
+    <div class="panel-sonora">
+      <h2>Productos más vendidos</h2>
+      {% if top_productos %}
+        <div class="lista-barras">
+          {% for producto in top_productos %}
+            <div class="fila-barra">
+              <div class="fila-barra-cabecera">
+                <strong>{{ producto.nombre_producto }}</strong>
+                <span>{{ producto.unidades }} uds. · {{ producto.ingresos|cop }}</span>
+              </div>
+              <div class="barra-horizontal"><span style="width: {{ producto.porcentaje }}%"></span></div>
+            </div>
+          {% endfor %}
+        </div>
+      {% else %}
+        <p class="resumen-nota">Aún no hay ventas registradas para calcular el ranking.</p>
+      {% endif %}
+    </div>
+
+    <div class="panel-sonora">
+      <h2>Ventas por categoría</h2>
+      {% if ventas_categoria %}
+        <div class="lista-barras">
+          {% for categoria in ventas_categoria %}
+            <div class="fila-barra">
+              <div class="fila-barra-cabecera">
+                <strong>{{ categoria.producto__categoria__nombre|default:"Sin categoría" }}</strong>
+                <span>{{ categoria.ingresos|cop }}</span>
+              </div>
+              <div class="barra-horizontal"><span style="width: {{ categoria.porcentaje }}%"></span></div>
+            </div>
+          {% endfor %}
+        </div>
+      {% else %}
+        <p class="resumen-nota">Aún no hay ventas registradas por categoría.</p>
+      {% endif %}
+    </div>
+  </div>
+
+  <div class="cell small-12 large-4">
+    <div class="panel-sonora">
+      <h2>Pedidos por estado</h2>
+      <ul class="lista-estados">
+        {% for estado in estados_resumen %}
+          <li>
+            <span class="estado-badge estado-{{ estado.valor }}">{{ estado.etiqueta }}</span>
+            <strong>{{ estado.total }}</strong>
+          </li>
+        {% endfor %}
+      </ul>
+    </div>
+
+    <div class="panel-sonora">
+      <div class="panel-titulo-fila">
+        <h2>Stock bajo</h2>
+        <span class="panel-tag">{{ umbral }} uds. o menos</span>
+      </div>
+      {% if stock_bajo %}
+        <ul class="lista-stock">
+          {% for producto in stock_bajo %}
+            <li>
+              <div><strong>{{ producto.nombre }}</strong><small>{{ producto.marca.nombre }}</small></div>
+              <span class="stock-pill {% if producto.stock == 0 %}agotado{% else %}bajo{% endif %}">{{ producto.stock }} uds.</span>
+            </li>
+          {% endfor %}
+        </ul>
+        <a class="button expanded hollow small" href="{% url 'panel:productos' %}?stock=bajo">Reabastecer inventario</a>
+      {% else %}
+        <p class="resumen-ok">Todo el inventario está por encima del umbral.</p>
+      {% endif %}
+    </div>
+  </div>
+</div>
+{% endblock %}

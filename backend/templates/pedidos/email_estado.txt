@@ -1,0 +1,19 @@
+Hola {{ pedido.nombre_envio }},
+
+El estado de tu pedido {{ pedido.numero }} cambió.
+
+Estado anterior: {{ estado_anterior }}
+Nuevo estado: {{ pedido.get_estado_display }}
+
+Total del pedido: $ {{ pedido.total|floatformat:0 }}
+Método de pago: {{ pedido.get_metodo_pago_display }}
+
+Consulta el detalle y el historial completo aquí:
+{{ enlace_pedido }}
+
+Factura en PDF:
+{{ enlace_factura }}
+
+Si tienes alguna duda, escríbenos a ventas@sonora.com.co o por WhatsApp.
+
+Equipo SONORA

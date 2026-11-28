@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% load cop %}
+
+{% block titulo %}Pedido {{ pedido.numero }} confirmado · SONORA{% endblock %}
+
+{% block contenido %}
+<section class="seccion">
+  <div class="grid-container">
+    <div class="confirmacion">
+      <div class="confirmacion-icono" aria-hidden="true">✓</div>
+      <p class="eyebrow">PEDIDO CONFIRMADO</p>
+      <h1>¡Gracias por tu compra!</h1>
+      <p class="confirmacion-copy">Tu pedido <strong>{{ pedido.numero }}</strong> fue registrado correctamente. Enviamos la confirmación a <strong>{{ pedido.email_envio }}</strong>.</p>
+      <div class="confirmacion-datos">
+        <div><span>Total</span><strong>{{ pedido.total|cop }}</strong></div>
+        <div><span>Estado</span><strong class="estado-badge estado-{{ pedido.estado }}">{{ pedido.get_estado_display }}</strong></div>
+        <div><span>Método de pago</span><strong>{{ pedido.get_metodo_pago_display }}</strong></div>
+        <div><span>Unidades</span><strong>{{ pedido.total_unidades }}</strong></div>
+      </div>
+      <div class="hero-acciones confirmacion-acciones">
+        <a class="button" href="{% url 'pedidos:detalle' pedido.numero %}">Ver mi pedido</a>
+        <a class="button hollow" href="{% url 'pedidos:factura' pedido.numero %}">Descargar factura PDF</a>
+        <a class="button hollow" href="{% url 'catalogo:lista' %}">Seguir comprando</a>
+      </div>
+      <p class="confirmacion-nota">El correo de confirmación se imprime en la consola del servidor mientras la tienda está en modo de pruebas.</p>
+    </div>
+
+    <div class="panel-sonora confirmacion-resumen">
+      <h2>Resumen del pedido</h2>
+      <table class="tabla">
+        <thead><tr><th>Producto</th><th>Cantidad</th><th>Subtotal</th></tr></thead>
+        <tbody>
+          {% for detalle in pedido.detalles.all %}
+            <tr><td>{{ detalle.nombre_producto }}</td><td>{{ detalle.cantidad }}</td><td>{{ detalle.subtotal|cop }}</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      <div class="resumen-total"><span>Total</span><strong>{{ pedido.total|cop }}</strong></div>
+    </div>
+  </div>
+</section>
+{% endblock %}

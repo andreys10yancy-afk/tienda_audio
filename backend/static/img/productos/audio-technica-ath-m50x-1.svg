@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="ATH-M50x">
+  <defs>
+    <linearGradient id="fondo" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#071018"/>
+      <stop offset="100%" stop-color="#05070c"/>
+    </linearGradient>
+    <radialGradient id="halo" cx="50%" cy="45%" r="55%">
+      <stop offset="0%" stop-color="#4de2c0" stop-opacity=".22"/>
+      <stop offset="100%" stop-color="#4de2c0" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="acento" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#4de2c0"/>
+      <stop offset="100%" stop-color="#4bc0ff"/>
+    </linearGradient>
+    <filter id="glow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="10" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect width="800" height="600" fill="url(#fondo)"/>
+  <rect width="800" height="600" fill="url(#halo)"/>
+  <g opacity=".06" stroke="#4de2c0" stroke-width="1">
+    <path d="M0 120h800M0 240h800M0 360h800M0 480h800M160 0v600M320 0v600M480 0v600M640 0v600"/>
+  </g>
+  <circle cx="400" cy="300" r="205" fill="none" stroke="#4de2c0" stroke-opacity=".16" stroke-width="2"/>
+  <circle cx="400" cy="300" r="165" fill="none" stroke="#4bc0ff" stroke-opacity=".1" stroke-width="1"/>
+  <text x="400" y="62" text-anchor="middle" fill="#4de2c0" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" letter-spacing="6">AUDIO-TECHNICA</text>
+  <g transform="translate(400 300) scale(1) rotate(0)" filter="url(#glow)">
+    
+        <path d="M-95 -10 v-35 a95 95 0 0 1 190 0 v35" fill="none" stroke="url(#acento)" stroke-width="12" stroke-linecap="round"/>
+        <rect x="-118" y="-18" width="44" height="100" rx="18" fill="#4bc0ff" opacity=".92"/>
+        <rect x="74" y="-18" width="44" height="100" rx="18" fill="#4bc0ff" opacity=".92"/>
+  </g>
+  <text x="400" y="520" text-anchor="middle" fill="#eef6ff" font-family="Arial, Helvetica, sans-serif" font-size="34" font-weight="700" textLength="680" lengthAdjust="spacingAndGlyphs">ATH-M50x</text>
+  <text x="400" y="556" text-anchor="middle" fill="#4bc0ff" font-family="Arial, Helvetica, sans-serif" font-size="16" letter-spacing="4">AUDÍFONOS · SONORA</text>
+</svg>

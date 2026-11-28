@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">
+  <rect width="800" height="600" fill="#101622"/>
+  <text x="400" y="290" text-anchor="middle" fill="#4de2c0" font-family="Arial" font-size="34" font-weight="700">SONORA</text>
+  <text x="400" y="330" text-anchor="middle" fill="#8b9bb8" font-family="Arial" font-size="18">Imagen del producto</text>
+</svg>

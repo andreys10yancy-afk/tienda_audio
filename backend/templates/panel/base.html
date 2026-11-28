@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% block contenido %}
+<section class="seccion panel-seccion">
+  <div class="grid-container">
+    <div class="panel-layout">
+      <aside class="panel-sidebar">
+        <div class="panel-usuario">
+          <span class="avatar avatar-grande">{{ user.first_name|default:user.username|first|upper }}</span>
+          <div>
+            <strong>{{ user.get_full_name|default:user.username }}</strong>
+            <small>{{ user.perfil.get_rol_display|default:"Administrador" }}</small>
+          </div>
+        </div>
+        <nav class="panel-nav" aria-label="Menú del panel">
+          <a href="{% url 'panel:dashboard' %}" class="{% if request.resolver_match.view_name == 'panel:dashboard' %}activo{% endif %}">Resumen</a>
+          <a href="{% url 'panel:productos' %}" class="{% if 'producto' in request.resolver_match.view_name %}activo{% endif %}">Productos y stock</a>
+          <a href="{% url 'panel:pedidos' %}" class="{% if 'pedido' in request.resolver_match.view_name %}activo{% endif %}">Pedidos</a>
+          {% if user.is_superuser or user.perfil.rol == "admin" %}
+            <span class="panel-nav-separador">Administración</span>
+            <a href="{% url 'panel:usuarios' %}" class="{% if request.resolver_match.view_name == 'panel:usuarios' or request.resolver_match.view_name == 'panel:usuario_editar' %}activo{% endif %}">Usuarios y roles</a>
+            <a href="{% url 'panel:estadisticas' %}" class="{% if request.resolver_match.view_name == 'panel:estadisticas' %}activo{% endif %}">Estadísticas</a>
+          {% endif %}
+          <span class="panel-nav-separador">Tienda</span>
+          <a href="{% url 'paginas:home' %}">Ver tienda</a>
+          <a href="{% url 'cuentas:perfil' %}">Mi perfil</a>
+        </nav>
+      </aside>
+      <div class="panel-contenido">
+        {% block panel %}{% endblock %}
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

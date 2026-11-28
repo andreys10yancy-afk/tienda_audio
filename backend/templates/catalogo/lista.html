@@ -1,0 +1,108 @@
+{% extends "base.html" %}
+{% load cop %}
+
+{% block titulo %}{{ titulo }} · SONORA{% endblock %}
+{% block descripcion %}{{ subtitulo }}{% endblock %}
+
+{% block contenido %}
+<section class="pagina-cabecera">
+  <div class="grid-container">
+    <nav class="migas" aria-label="Ruta de navegación">
+      <a href="{% url 'paginas:home' %}">Inicio</a><span>/</span><span>{{ titulo }}</span>
+    </nav>
+    <div class="cabecera-fila">
+      <div>
+        <h1>{{ titulo }}</h1>
+        <p>{{ subtitulo }}</p>
+      </div>
+      <p class="resultado-total">{{ total }} producto{{ total|pluralize }} encontrado{{ total|pluralize }}</p>
+    </div>
+  </div>
+</section>
+
+<section class="seccion seccion-catalogo">
+  <div class="grid-container">
+    <div class="grid-x grid-margin-x">
+      <aside class="cell small-12 large-3">
+        <form class="filtros-panel" method="get" action="{% if solo_ofertas %}{% url 'catalogo:ofertas' %}{% else %}{% url 'catalogo:lista' %}{% endif %}">
+          <div class="filtros-head">
+            <h2>Filtros</h2>
+            <a href="{% if solo_ofertas %}{% url 'catalogo:ofertas' %}{% else %}{% url 'catalogo:lista' %}{% endif %}">Limpiar</a>
+          </div>
+
+          <label for="f-q">Buscar</label>
+          <input type="search" id="f-q" name="q" value="{{ filtros.q }}" placeholder="Marca, modelo o SKU">
+
+          <label for="f-categoria">Categoría</label>
+          <select id="f-categoria" name="categoria">
+            <option value="">Todas las categorías</option>
+            {% for categoria in categorias %}
+              <option value="{{ categoria.slug }}" {% if filtros.categoria == categoria.slug %}selected{% endif %}>{{ categoria.nombre }} ({{ categoria.total }})</option>
+            {% endfor %}
+          </select>
+
+          <label for="f-marca">Marca</label>
+          <select id="f-marca" name="marca">
+            <option value="">Todas las marcas</option>
+            {% for marca in marcas %}
+              <option value="{{ marca.slug }}" {% if filtros.marca == marca.slug %}selected{% endif %}>{{ marca.nombre }} ({{ marca.total }})</option>
+            {% endfor %}
+          </select>
+
+          <fieldset class="rango-precio">
+            <legend>Rango de precio (COP)</legend>
+            <div class="grid-x grid-margin-x">
+              <div class="cell small-6">
+                <label class="show-for-sr" for="f-precio-min">Precio mínimo</label>
+                <input type="number" id="f-precio-min" name="precio_min" min="0" step="1000" placeholder="Mínimo" value="{{ filtros.precio_min }}">
+              </div>
+              <div class="cell small-6">
+                <label class="show-for-sr" for="f-precio-max">Precio máximo</label>
+                <input type="number" id="f-precio-max" name="precio_max" min="0" step="1000" placeholder="Máximo" value="{{ filtros.precio_max }}">
+              </div>
+            </div>
+          </fieldset>
+
+          <label for="f-orden">Ordenar por</label>
+          <select id="f-orden" name="orden">
+            <option value="nombre" {% if orden_actual == "nombre" %}selected{% endif %}>Nombre (A-Z)</option>
+            <option value="precio" {% if orden_actual == "precio" %}selected{% endif %}>Precio: menor a mayor</option>
+            <option value="-precio" {% if orden_actual == "-precio" %}selected{% endif %}>Precio: mayor a menor</option>
+            <option value="recientes" {% if orden_actual == "recientes" %}selected{% endif %}>Más recientes</option>
+          </select>
+
+          <label class="check-label"><input type="checkbox" name="disponible" value="1" {% if filtros.disponible %}checked{% endif %}> Solo disponibles</label>
+          <label class="check-label"><input type="checkbox" name="oferta" value="1" {% if filtros.oferta %}checked{% endif %}> Solo en oferta</label>
+
+          <button class="button expanded" type="submit">Aplicar filtros</button>
+        </form>
+      </aside>
+
+      <div class="cell small-12 large-9">
+        <div class="chips-categorias" aria-label="Filtrar por categoría">
+          <a class="chip {% if not filtros.categoria %}activo{% endif %}" href="{% if solo_ofertas %}{% url 'catalogo:ofertas' %}{% else %}{% url 'catalogo:lista' %}{% endif %}">Todos</a>
+          {% for categoria in categorias %}
+            <a class="chip {% if filtros.categoria == categoria.slug %}activo{% endif %}" href="{% querystring categoria=categoria.slug page=None %}">{{ categoria.icono }} {{ categoria.nombre }}</a>
+          {% endfor %}
+        </div>
+
+        {% if page_obj.object_list %}
+          <div class="grid-x grid-margin-x small-up-1 medium-up-2 large-up-3">
+            {% for producto in page_obj.object_list %}
+              <div class="cell">{% include "partials/producto_card.html" with producto=producto %}</div>
+            {% endfor %}
+          </div>
+          {% include "partials/paginacion.html" %}
+        {% else %}
+          <div class="estado-vacio">
+            <span class="estado-vacio-icono">🔎</span>
+            <h2>No encontramos productos con esos filtros</h2>
+            <p>Prueba a ampliar el rango de precio, cambiar la categoría o limpiar los filtros.</p>
+            <a class="button" href="{% url 'catalogo:lista' %}">Ver todo el catálogo</a>
+          </div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,37 @@
+{% load cop %}
+<article class="producto-card">
+  <a class="producto-imagen" href="{{ producto.get_absolute_url }}" aria-label="Ver {{ producto.nombre }}">
+    <img src="{{ producto.imagen_url }}" alt="{{ producto.nombre }}" loading="lazy">
+    <div class="producto-badges">
+      {% if producto.tiene_oferta %}<span class="badge oferta">-{{ producto.descuento_porcentaje }}%</span>{% endif %}
+      {% if producto.destacado %}<span class="badge destacado">Destacado</span>{% endif %}
+      {% if not producto.disponible %}<span class="badge agotado">Agotado</span>{% endif %}
+    </div>
+  </a>
+  <div class="producto-cuerpo">
+    <p class="producto-marca">{{ producto.marca.nombre }}</p>
+    <h3 class="producto-titulo"><a href="{{ producto.get_absolute_url }}">{{ producto.nombre }}</a></h3>
+    <p class="producto-categoria">{{ producto.categoria.icono }} {{ producto.categoria.nombre }}</p>
+    <div class="producto-precio">
+      {% if producto.tiene_oferta %}<span class="precio-antes">{{ producto.precio|cop }}</span>{% endif %}
+      <span class="precio-actual">{{ producto.precio_actual|cop }}</span>
+    </div>
+    <p class="producto-stock stock-{{ producto.stock_estado }}">
+      {% if producto.stock == 0 %}Sin unidades
+      {% elif producto.stock <= umbral_stock %}Últimas {{ producto.stock }} unidades
+      {% else %}Disponible · {{ producto.stock }} en stock{% endif %}
+    </p>
+    <div class="producto-acciones">
+      <a class="button small hollow" href="{{ producto.get_absolute_url }}">Ver detalle</a>
+      {% if producto.disponible %}
+        <form method="post" action="{% url 'pedidos:agregar' producto.id %}">
+          {% csrf_token %}
+          <input type="hidden" name="next" value="{{ request.path }}">
+          <button class="button small" type="submit">Agregar</button>
+        </form>
+      {% else %}
+        <button class="button small disabled" type="button" disabled>Agotado</button>
+      {% endif %}
+    </div>
+  </div>
+</article>

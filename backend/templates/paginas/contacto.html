@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+
+{% block titulo %}Contacto · SONORA{% endblock %}
+
+{% block contenido %}
+<section class="pagina-cabecera">
+  <div class="grid-container">
+    <nav class="migas" aria-label="Ruta de navegación">
+      <a href="{% url 'paginas:home' %}">Inicio</a><span>/</span><span>Contacto</span>
+    </nav>
+    <h1>Hablemos de audio</h1>
+    <p>Resuelve tus dudas sobre productos, pedidos, garantías o compras mayoristas.</p>
+  </div>
+</section>
+
+<section class="seccion">
+  <div class="grid-container">
+    <div class="grid-x grid-margin-x">
+      <div class="cell small-12 large-7">
+        <div class="panel-sonora">
+          <h2>Envíanos un mensaje</h2>
+          <form method="post" novalidate>
+            {% csrf_token %}
+            {% if form.non_field_errors %}
+              <div class="callout alert">{% for error in form.non_field_errors %}<p>{{ error }}</p>{% endfor %}</div>
+            {% endif %}
+            <div class="grid-x grid-margin-x">
+              <div class="cell small-12 medium-6">{% include "partials/campo.html" with campo=form.nombre %}</div>
+              <div class="cell small-12 medium-6">{% include "partials/campo.html" with campo=form.email %}</div>
+              <div class="cell small-12 medium-6">{% include "partials/campo.html" with campo=form.telefono %}</div>
+              <div class="cell small-12 medium-6">{% include "partials/campo.html" with campo=form.asunto %}</div>
+              <div class="cell small-12">{% include "partials/campo.html" with campo=form.mensaje %}</div>
+            </div>
+            {% include "partials/campo.html" with campo=form.acepta_politica %}
+            <button class="button large" type="submit">Enviar mensaje</button>
+          </form>
+        </div>
+      </div>
+      <aside class="cell small-12 large-5">
+        <div class="panel-sonora">
+          <h2>Datos de contacto</h2>
+          <div class="contacto-item"><span>📧</span><div><strong>Correo</strong><p>ventas@sonora.com.co</p></div></div>
+          <div class="contacto-item"><span>💬</span><div><strong>WhatsApp</strong><p>{{ whatsapp_numero }}</p></div></div>
+          <div class="contacto-item"><span>📍</span><div><strong>Ubicación</strong><p>Bogotá, Colombia</p></div></div>
+          <div class="contacto-item"><span>🕒</span><div><strong>Horario</strong><p>Lunes a sábado · 8:00 a 18:00</p></div></div>
+          <a class="button expanded" href="https://wa.me/{{ whatsapp_numero }}?text={{ whatsapp_mensaje|urlencode }}" target="_blank" rel="noopener">Escribir por WhatsApp</a>
+        </div>
+        <div class="panel-sonora">
+          <h2>Antes de escribir</h2>
+          <p>Quizás tu duda ya está resuelta en nuestras páginas de ayuda.</p>
+          <div class="panel-enlaces">
+            <a href="{% url 'paginas:faq' %}">Preguntas frecuentes →</a>
+            <a href="{% url 'paginas:garantia' %}">Política de garantía →</a>
+            <a href="{% url 'paginas:devoluciones' %}">Política de devoluciones →</a>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+{% endblock %}

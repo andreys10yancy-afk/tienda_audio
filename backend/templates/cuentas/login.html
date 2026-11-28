@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+
+{% block titulo %}Iniciar sesión · SONORA{% endblock %}
+
+{% block contenido %}
+<section class="seccion auth-seccion">
+  <div class="grid-container">
+    <div class="grid-x grid-margin-x align-middle">
+      <div class="cell small-12 medium-6 large-5">
+        <div class="auth-card">
+          <p class="eyebrow">BIENVENIDO DE VUELTA</p>
+          <h1>Iniciar sesión</h1>
+          <p class="auth-copy">Accede para completar tus compras, ver tus pedidos y descargar tus facturas.</p>
+          <form method="post" novalidate>
+            {% csrf_token %}
+            {% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}
+            {% if form.non_field_errors %}
+              <div class="callout alert">{% for error in form.non_field_errors %}<p>{{ error }}</p>{% endfor %}</div>
+            {% endif %}
+            {% include "partials/campo.html" with campo=form.username %}
+            {% include "partials/campo.html" with campo=form.password %}
+            <button class="button expanded large" type="submit">Ingresar</button>
+          </form>
+          <p class="auth-enlace">¿No tienes cuenta? <a href="{% url 'cuentas:registro' %}">Crear una cuenta</a></p>
+        </div>
+      </div>
+      <div class="cell small-12 medium-6 large-7">
+        <div class="auth-lado">
+          <h2>Compra con confianza</h2>
+          <ul class="lista-check">
+            <li>Factura en PDF por cada pedido.</li>
+            <li>Historial y estado de tus compras en tiempo real.</li>
+            <li>Garantía y devoluciones con acompañamiento.</li>
+            <li>Asesoría por WhatsApp antes y después de comprar.</li>
+          </ul>
+          <div class="demo-cuentas">
+            <p class="eyebrow">CUENTAS DE DEMOSTRACIÓN</p>
+            <p><strong>Administrador:</strong> admin / Admin123!</p>
+            <p><strong>Vendedor:</strong> vendedor / Vendedor123!</p>
+            <p><strong>Cliente:</strong> cliente / Cliente123!</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

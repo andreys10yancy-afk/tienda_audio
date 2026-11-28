@@ -1,0 +1,93 @@
+{% extends "panel/base.html" %}
+{% load cop %}
+
+{% block titulo %}Productos y stock · SONORA{% endblock %}
+
+{% block panel %}
+<div class="panel-cabecera">
+  <div>
+    <p class="eyebrow">CATÁLOGO</p>
+    <h1>Productos y stock</h1>
+    <p>{{ total }} producto{{ total|pluralize }} en el catálogo.</p>
+  </div>
+  <a class="button" href="{% url 'panel:producto_crear' %}">+ Nuevo producto</a>
+</div>
+
+<form class="panel-filtros" method="get">
+  <div class="grid-x grid-margin-x">
+    <div class="cell small-12 medium-4">
+      <label class="show-for-sr" for="p-q">Buscar</label>
+      <input type="search" id="p-q" name="q" value="{{ filtros.q }}" placeholder="Nombre, SKU o marca">
+    </div>
+    <div class="cell small-6 medium-2">
+      <label class="show-for-sr" for="p-cat">Categoría</label>
+      <select id="p-cat" name="categoria">
+        <option value="">Categoría</option>
+        {% for categoria in categorias %}
+          <option value="{{ categoria.slug }}" {% if filtros.categoria == categoria.slug %}selected{% endif %}>{{ categoria.nombre }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="cell small-6 medium-2">
+      <label class="show-for-sr" for="p-stock">Stock</label>
+      <select id="p-stock" name="stock">
+        <option value="">Stock</option>
+        <option value="bajo" {% if filtros.stock == "bajo" %}selected{% endif %}>Stock bajo (≤ {{ umbral }})</option>
+        <option value="agotado" {% if filtros.stock == "agotado" %}selected{% endif %}>Agotados</option>
+      </select>
+    </div>
+    <div class="cell small-6 medium-2">
+      <label class="show-for-sr" for="p-activo">Estado</label>
+      <select id="p-activo" name="activo">
+        <option value="">Todos</option>
+        <option value="1" {% if filtros.activo == "1" %}selected{% endif %}>Activos</option>
+        <option value="0" {% if filtros.activo == "0" %}selected{% endif %}>Inactivos</option>
+      </select>
+    </div>
+    <div class="cell small-6 medium-2">
+      <button class="button expanded" type="submit">Filtrar</button>
+    </div>
+  </div>
+</form>
+
+<div class="panel-sonora">
+  <div class="tabla-scroll">
+    <table class="tabla tabla-panel">
+      <thead>
+        <tr><th>Producto</th><th>Categoría</th><th>Precio</th><th>Stock</th><th>Estado</th><th>Acciones</th></tr>
+      </thead>
+      <tbody>
+        {% for producto in page_obj %}
+          <tr>
+            <td>
+              <div class="tabla-producto">
+                <img src="{{ producto.imagen_url }}" alt="{{ producto.nombre }}">
+                <div><strong>{{ producto.nombre }}</strong><small>{{ producto.marca.nombre }} · {{ producto.sku|default:"Sin SKU" }}</small></div>
+              </div>
+            </td>
+            <td>{{ producto.categoria.nombre }}</td>
+            <td>
+              {% if producto.tiene_oferta %}<span class="precio-antes">{{ producto.precio|cop }}</span><br>{% endif %}
+              {{ producto.precio_actual|cop }}
+            </td>
+            <td><span class="stock-pill {% if producto.stock == 0 %}agotado{% elif producto.stock <= umbral %}bajo{% else %}ok{% endif %}">{{ producto.stock }}</span></td>
+            <td>{% if producto.activo %}<span class="estado-badge estado-pagado">Activo</span>{% else %}<span class="estado-badge estado-cancelado">Inactivo</span>{% endif %}</td>
+            <td>
+              <div class="tabla-acciones">
+                <a class="button tiny hollow" href="{% url 'panel:producto_editar' producto.pk %}">Editar</a>
+                <form method="post" action="{% url 'panel:producto_eliminar' producto.pk %}" onsubmit="return confirm('¿Eliminar o desactivar este producto?');">
+                  {% csrf_token %}
+                  <button class="enlace-peligro" type="submit">Eliminar</button>
+                </form>
+              </div>
+            </td>
+          </tr>
+        {% empty %}
+          <tr><td colspan="6">No hay productos con esos filtros.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% include "partials/paginacion.html" %}
+</div>
+{% endblock %}

@@ -1,0 +1,82 @@
+{% extends "panel/base.html" %}
+
+{% block titulo %}{% if producto %}Editar producto{% else %}Nuevo producto{% endif %} · SONORA{% endblock %}
+
+{% block panel %}
+<div class="panel-cabecera">
+  <div>
+    <p class="eyebrow">CATÁLOGO</p>
+    <h1>{% if producto %}Editar producto{% else %}Nuevo producto{% endif %}</h1>
+    <p>{% if producto %}Actualiza la información, el precio, el stock y la galería.{% else %}Completa los datos para agregar un equipo al catálogo.{% endif %}</p>
+  </div>
+  <a class="button hollow" href="{% url 'panel:productos' %}">← Volver</a>
+</div>
+
+<form method="post" novalidate>
+  {% csrf_token %}
+  {% if form.non_field_errors %}
+    <div class="callout alert">{% for error in form.non_field_errors %}<p>{{ error }}</p>{% endfor %}</div>
+  {% endif %}
+
+  <div class="panel-sonora">
+    <h2>Información básica</h2>
+    <div class="grid-x grid-margin-x">
+      <div class="cell small-12 medium-6">{% include "partials/campo.html" with campo=form.nombre %}</div>
+      <div class="cell small-12 medium-3">{% include "partials/campo.html" with campo=form.sku %}</div>
+      <div class="cell small-12 medium-3">{% include "partials/campo.html" with campo=form.garantia_meses %}</div>
+      <div class="cell small-12 medium-6">{% include "partials/campo.html" with campo=form.marca %}</div>
+      <div class="cell small-12 medium-6">{% include "partials/campo.html" with campo=form.categoria %}</div>
+      <div class="cell small-12">{% include "partials/campo.html" with campo=form.descripcion %}</div>
+    </div>
+  </div>
+
+  <div class="panel-sonora">
+    <h2>Precio e inventario</h2>
+    <div class="grid-x grid-margin-x">
+      <div class="cell small-12 medium-4">{% include "partials/campo.html" with campo=form.precio %}</div>
+      <div class="cell small-12 medium-4">{% include "partials/campo.html" with campo=form.precio_oferta %}</div>
+      <div class="cell small-12 medium-4">{% include "partials/campo.html" with campo=form.stock %}</div>
+      <div class="cell small-12 medium-6">{% include "partials/campo.html" with campo=form.destacado %}</div>
+      <div class="cell small-12 medium-6">{% include "partials/campo.html" with campo=form.activo %}</div>
+    </div>
+  </div>
+
+  <div class="panel-sonora">
+    <h2>Especificaciones e imagen principal</h2>
+    <div class="grid-x grid-margin-x">
+      <div class="cell small-12">{% include "partials/campo.html" with campo=form.imagen %}</div>
+      <div class="cell small-12 medium-4">{% include "partials/campo.html" with campo=form.potencia_w %}</div>
+      <div class="cell small-12 medium-4">{% include "partials/campo.html" with campo=form.impedancia_ohm %}</div>
+      <div class="cell small-12 medium-4">{% include "partials/campo.html" with campo=form.conectividad %}</div>
+    </div>
+  </div>
+
+  <div class="panel-sonora">
+    <h2>Galería de imágenes</h2>
+    <p class="resumen-nota">Agrega rutas de imágenes dentro de <code>static/</code> (por ejemplo <code>img/productos/mi-equipo-2.svg</code>) o URLs completas. La primera imagen de la galería se usa como principal si el campo anterior está vacío.</p>
+    {{ formset.management_form }}
+    {% for error in formset.non_form_errors %}<div class="callout alert">{{ error }}</div>{% endfor %}
+    <div class="formset-imagenes">
+      {% for f in formset %}
+        <div class="formset-imagen">
+          {{ f.id }}
+          <div class="grid-x grid-margin-x">
+            <div class="cell small-12 medium-5">{% include "partials/campo.html" with campo=f.imagen %}</div>
+            <div class="cell small-12 medium-5">{% include "partials/campo.html" with campo=f.alt %}</div>
+            <div class="cell small-6 medium-2">{% include "partials/campo.html" with campo=f.orden %}</div>
+          </div>
+          {% if f.instance.pk %}
+            <label class="check-label">{{ f.DELETE }} Eliminar esta imagen</label>
+          {% endif %}
+          {% for error in f.non_field_errors %}<p class="form-error is-visible">{{ error }}</p>{% endfor %}
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+
+  <div class="panel-acciones-finales">
+    <button class="button large" type="submit">Guardar producto</button>
+    <a class="button large hollow" href="{% url 'panel:productos' %}">Cancelar</a>
+  </div>
+</form>
+{% endblock %}

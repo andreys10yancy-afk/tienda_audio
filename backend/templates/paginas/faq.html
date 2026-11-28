@@ -1,0 +1,95 @@
+{% extends "base.html" %}
+
+{% block titulo %}Preguntas frecuentes · SONORA{% endblock %}
+
+{% block contenido %}
+<section class="pagina-cabecera">
+  <div class="grid-container">
+    <nav class="migas" aria-label="Ruta de navegación">
+      <a href="{% url 'paginas:home' %}">Inicio</a><span>/</span><span>Preguntas frecuentes</span>
+    </nav>
+    <h1>Preguntas frecuentes</h1>
+    <p>Todo lo que necesitas saber sobre compras, envíos, pagos y garantías.</p>
+  </div>
+</section>
+
+<section class="seccion">
+  <div class="grid-container faq-grid">
+    <div class="faq-grupo">
+      <h2>Compras y pagos</h2>
+      <details class="faq-item" open>
+        <summary>¿El pago es real?</summary>
+        <p>No. Este es un proyecto académico y el checkout usa un pago simulado. No se cobra dinero real ni se almacenan datos completos de tarjeta.</p>
+      </details>
+      <details class="faq-item">
+        <summary>¿Qué métodos de pago puedo usar?</summary>
+        <p>Puedes elegir tarjeta de crédito/débito, PSE o pago contra entrega. En todos los casos el flujo es de demostración.</p>
+      </details>
+      <details class="faq-item">
+        <summary>¿Cómo sé que mi pedido quedó registrado?</summary>
+        <p>Al confirmar la compra verás una página con el número de pedido. También se genera una factura PDF y un correo de confirmación (en pruebas se imprime en la consola del servidor).</p>
+      </details>
+      <details class="faq-item">
+        <summary>¿Puedo comprar sin registrarme?</summary>
+        <p>Puedes armar el carrito sin cuenta, pero para finalizar la compra y consultar tus pedidos necesitas iniciar sesión o registrarte.</p>
+      </details>
+    </div>
+
+    <div class="faq-grupo">
+      <h2>Envíos</h2>
+      <details class="faq-item">
+        <summary>¿Cuánto cuesta el envío?</summary>
+        <p>El envío tiene un costo fijo de $ 25.000 y es gratis en compras desde $ 500.000.</p>
+      </details>
+      <details class="faq-item">
+        <summary>¿A dónde envían?</summary>
+        <p>A todo Colombia. En el checkout indicas departamento, ciudad, dirección y datos de contacto.</p>
+      </details>
+      <details class="faq-item">
+        <summary>¿Cuánto tarda la entrega?</summary>
+        <p>Entre 2 y 5 días hábiles en ciudades principales y hasta 8 días hábiles en zonas apartadas. El estado se actualiza en «Mis pedidos».</p>
+      </details>
+    </div>
+
+    <div class="faq-grupo">
+      <h2>Productos y garantía</h2>
+      <details class="faq-item">
+        <summary>¿Los productos son originales?</summary>
+        <p>Sí. Trabajamos con marcas reconocidas y cada ficha indica marca, referencia, especificaciones y disponibilidad.</p>
+      </details>
+      <details class="faq-item">
+        <summary>¿Qué cubre la garantía?</summary>
+        <p>Defectos de fabricación durante el periodo indicado en cada producto (hasta 12 meses). No cubre daños por mal uso, golpes o humedad.</p>
+      </details>
+      <details class="faq-item">
+        <summary>¿Puedo devolver un producto?</summary>
+        <p>Sí, dentro de los 5 días hábiles siguientes a la entrega, siempre que esté sin uso y en su empaque original. Consulta la política completa.</p>
+      </details>
+    </div>
+
+    <div class="faq-grupo">
+      <h2>Cuenta y facturas</h2>
+      <details class="faq-item">
+        <summary>¿Cómo descargo mi factura?</summary>
+        <p>Entra a «Mis pedidos», abre el pedido y pulsa «Descargar factura PDF». También puedes hacerlo desde la página de confirmación.</p>
+      </details>
+      <details class="faq-item">
+        <summary>¿Puedo cancelar un pedido?</summary>
+        <p>Sí, mientras esté pendiente o pagado. Al cancelarlo se restaura el stock y se registra el cambio en el historial.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Olvidé mi contraseña, ¿qué hago?</summary>
+        <p>Escríbenos por WhatsApp o al correo de contacto para que un administrador te ayude a recuperar el acceso.</p>
+      </details>
+    </div>
+  </div>
+
+  <div class="grid-container">
+    <div class="cta-final">
+      <h2>¿No encontraste tu respuesta?</h2>
+      <p>Escríbenos y te respondemos en 24 a 48 horas hábiles.</p>
+      <a class="button" href="{% url 'paginas:contacto' %}">Ir a contacto</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,14 @@
+{% if campo.field.widget.input_type == "checkbox" %}
+  <div class="campo campo-check {% if campo.errors %}campo-error{% endif %}">
+    <label class="check-label">{{ campo }} <span>{{ campo.label }}</span></label>
+    {% if campo.help_text %}<p class="help-text">{{ campo.help_text|safe }}</p>{% endif %}
+    {% for error in campo.errors %}<p class="form-error is-visible">{{ error }}</p>{% endfor %}
+  </div>
+{% else %}
+  <div class="campo {% if campo.errors %}campo-error{% endif %}">
+    <label for="{{ campo.id_for_label }}">{{ campo.label }}{% if campo.field.required %}<span class="req">*</span>{% endif %}</label>
+    {{ campo }}
+    {% if campo.help_text %}<p class="help-text">{{ campo.help_text|safe }}</p>{% endif %}
+    {% for error in campo.errors %}<p class="form-error is-visible">{{ error }}</p>{% endfor %}
+  </div>
+{% endif %}

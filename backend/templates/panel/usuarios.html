@@ -1,0 +1,87 @@
+{% extends "panel/base.html" %}
+
+{% block titulo %}Usuarios y roles · SONORA{% endblock %}
+
+{% block panel %}
+<div class="panel-cabecera">
+  <div>
+    <p class="eyebrow">ADMINISTRACIÓN</p>
+    <h1>Usuarios y roles</h1>
+    <p>{{ total }} usuario{{ total|pluralize }} registrado{{ total|pluralize }} en la tienda.</p>
+  </div>
+</div>
+
+<form class="panel-filtros" method="get">
+  <div class="grid-x grid-margin-x">
+    <div class="cell small-12 medium-6">
+      <label class="show-for-sr" for="u-q">Buscar usuario</label>
+      <input type="search" id="u-q" name="q" value="{{ busqueda }}" placeholder="Usuario, nombre o correo">
+    </div>
+    <div class="cell small-12 medium-3">
+      <button class="button expanded" type="submit">Buscar</button>
+    </div>
+    <div class="cell small-12 medium-3">
+      <a class="button expanded hollow" href="{% url 'panel:usuarios' %}">Ver todos</a>
+    </div>
+  </div>
+</form>
+
+<div class="panel-sonora">
+  <div class="tabla-scroll">
+    <table class="tabla tabla-panel">
+      <thead>
+        <tr><th>Usuario</th><th>Correo</th><th>Rol actual</th><th>Estado</th><th>Alta</th><th>Cambiar rol</th></tr>
+      </thead>
+      <tbody>
+        {% for usuario in page_obj %}
+          <tr>
+            <td>
+              <div class="usuario-celda">
+                <span class="avatar">{{ usuario.first_name|default:usuario.username|first|upper }}</span>
+                <div>
+                  <strong>{{ usuario.get_full_name|default:usuario.username }}</strong>
+                  <small>@{{ usuario.username }}{% if usuario.is_superuser %} · superusuario{% endif %}</small>
+                </div>
+              </div>
+            </td>
+            <td>{{ usuario.email|default:"—" }}</td>
+            <td><span class="rol-pill rol-{{ usuario.perfil.rol|default:'cliente' }}">{{ usuario.perfil.get_rol_display|default:"Cliente" }}</span></td>
+            <td>
+              {% if usuario.is_active %}<span class="estado-badge estado-pagado">Activo</span>
+              {% else %}<span class="estado-badge estado-cancelado">Inactivo</span>{% endif %}
+            </td>
+            <td>{{ usuario.date_joined|date:"d M Y" }}</td>
+            <td>
+              <form class="form-rol" method="post" action="{% url 'panel:usuario_editar' usuario.pk %}">
+                {% csrf_token %}
+                <label class="show-for-sr" for="rol-{{ usuario.pk }}">Rol de {{ usuario.username }}</label>
+                <select id="rol-{{ usuario.pk }}" name="rol">
+                  {% for valor, etiqueta in roles %}
+                    <option value="{{ valor }}" {% if usuario.perfil.rol == valor %}selected{% endif %}>{{ etiqueta }}</option>
+                  {% endfor %}
+                </select>
+                <label class="check-label check-inline">
+                  <input type="checkbox" name="activo" value="1" {% if usuario.is_active %}checked{% endif %}> Activo
+                </label>
+                <button class="button tiny" type="submit">Guardar</button>
+              </form>
+            </td>
+          </tr>
+        {% empty %}
+          <tr><td colspan="6">No hay usuarios que coincidan con la búsqueda.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% include "partials/paginacion.html" %}
+</div>
+
+<div class="panel-sonora">
+  <h2>Cómo funcionan los roles</h2>
+  <div class="roles-info">
+    <div><span class="rol-pill rol-cliente">Cliente</span><p>Compra, consulta sus propios pedidos y descarga sus facturas.</p></div>
+    <div><span class="rol-pill rol-vendedor">Vendedor</span><p>Gestiona productos, stock y el estado de todos los pedidos. No administra usuarios ni estadísticas.</p></div>
+    <div><span class="rol-pill rol-admin">Administrador</span><p>Acceso completo: productos, pedidos, usuarios, roles y estadísticas.</p></div>
+  </div>
+</div>
+{% endblock %}
