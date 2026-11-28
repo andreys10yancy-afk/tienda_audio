@@ -9,6 +9,10 @@ from xml.sax.saxutils import escape
 
 from django.conf import settings
 
+# Formatos aceptados para las fotos reales de los productos. El orden define
+# cuál se prefiere cuando existe más de un archivo para la misma variante.
+EXTENSIONES_IMAGEN = (".webp", ".jpg", ".jpeg", ".png", ".avif")
+
 PALETAS = {
     "audifonos-y-diademas": ("#4de2c0", "#4bc0ff", "#071018", "AUDÍFONOS"),
     "parlantes-y-monitores": ("#ffb703", "#fb8500", "#140f05", "MONITORES"),
@@ -116,16 +120,60 @@ def _svg(producto, variante):
 """
 
 
-def generar_imagenes_producto(producto):
-    """Escribe las tres variantes y devuelve sus rutas relativas a static/."""
+def _carpeta_productos():
     destino = Path(settings.BASE_DIR) / "static" / "img" / "productos"
     destino.mkdir(parents=True, exist_ok=True)
+    return destino
+
+
+def _buscar_imagen(destino, producto, variante):
+    """Devuelve el archivo existente para una variante, sin importar el formato."""
+    for extension in EXTENSIONES_IMAGEN:
+        candidato = destino / f"{producto.slug}-{variante}{extension}"
+        if candidato.exists():
+            return candidato
+    return None
+
+
+def rutas_imagenes_producto(producto):
+    """Rutas de las tres vistas, respetando fotos reales ya presentes.
+
+    Si una variante no existe, se genera el SVG de respaldo solo para esa
+    variante. Así el comando ``seed`` nunca reemplaza fotografías reales.
+    """
+    destino = _carpeta_productos()
+    rutas = []
+    faltantes = []
+    for variante in (1, 2, 3):
+        archivo = _buscar_imagen(destino, producto, variante)
+        if archivo is None:
+            faltantes.append(variante)
+            rutas.append(None)
+        else:
+            rutas.append(f"img/productos/{archivo.name}")
+
+    if faltantes:
+        generadas = generar_imagenes_producto(producto)
+        for indice in range(3):
+            if rutas[indice] is None:
+                rutas[indice] = generadas[indice]
+
+    return rutas
+
+
+def generar_imagenes_producto(producto):
+    """Escribe las variantes SVG que falten y devuelve sus rutas relativas.
+
+    Nunca sobrescribe un archivo existente: las fotos o ilustraciones
+    personalizadas se conservan al volver a ejecutar ``seed``.
+    """
+    destino = _carpeta_productos()
     rutas = []
     for variante in (1, 2, 3):
         nombre_archivo = f"{producto.slug}-{variante}.svg"
-        (destino / nombre_archivo).write_text(
-            _svg(producto, variante), encoding="utf-8"
-        )
+        archivo = destino / nombre_archivo
+        if not archivo.exists():
+            archivo.write_text(_svg(producto, variante), encoding="utf-8")
         rutas.append(f"img/productos/{nombre_archivo}")
     return rutas
 

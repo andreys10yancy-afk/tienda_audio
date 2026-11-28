@@ -97,7 +97,7 @@ tienda_audio/
 │   ├── paginas/           # Inicio, contacto, FAQ, legales y 404
 │   ├── panel/             # Panel de vendedor/administrador y estadísticas
 │   ├── pedidos/           # Carrito, checkout, pedidos, facturas y correos
-│   ├── static/            # CSS, JS, Foundation, jQuery e imágenes SVG
+│   ├── static/            # CSS, JS, Foundation, jQuery e imágenes del catálogo
 │   ├── templates/         # Plantillas Django
 │   ├── media/             # Facturas PDF generadas (no se versiona)
 │   ├── manage.py
@@ -220,11 +220,41 @@ python manage.py seed
 El comando `seed` es idempotente: se puede ejecutar varias veces sin duplicar registros. Carga:
 
 - 6 categorías y 12 marcas.
-- 30 productos con tres imágenes SVG cada uno.
+- 30 productos con tres imágenes WebP cada uno.
 - 5 usuarios de demostración.
 - 24 pedidos repartidos en varios meses y estados.
 - Facturas PDF de los pedidos de demostración.
 - Mensajes de contacto de ejemplo.
+
+### Imágenes del catálogo
+
+Las fotos están en `backend/static/img/productos/` con el patrón:
+
+```text
+{slug}-1.webp   ← imagen principal
+{slug}-2.webp   ← segunda vista
+{slug}-3.webp   ← tercera vista
+```
+
+Todas se normalizan a **1000 × 1000 px en WebP**, sobre fondo blanco y sin recortes, para que las tarjetas y la galería mantengan la misma proporción. El comando acepta JPG, PNG, WebP y AVIF de entrada:
+
+```bash
+python manage.py normalizar_imagenes --dry-run   # previsualizar
+python manage.py normalizar_imagenes             # convertir y actualizar la BD
+```
+
+El comando:
+
+- Guarda una copia de los originales en `backend/media/originales_productos/`.
+- Convierte cada variante a WebP cuadrado.
+- Actualiza `Producto.imagen` y las tres filas de `ProductoImagen`.
+- Elimina los archivos de entrada con otras extensiones una vez convertidos.
+
+Opciones: `--tamano 1200`, `--calidad 88`, `--sin-copia`.
+
+`python manage.py seed` ya **no sobrescribe** las fotos existentes: si encuentra las tres variantes, respeta los archivos y solo actualiza las rutas. Si falta alguna, genera un SVG de respaldo únicamente para esa variante.
+
+> Las imágenes de categorías, el hero y el favicon siguen siendo SVG en `backend/static/img/categorias/` y `backend/static/img/favicon.svg`.
 
 ### Ejecutar el servidor
 
@@ -376,7 +406,7 @@ python manage.py test paginas
 
 - **Plantillas Django en lugar de un frontend separado:** el proyecto final integra el HTML con el backend para simplificar el flujo de compra y la autenticación. La API REST se conserva para consulta y para demostrar el uso de DRF.
 - **Foundation 6 local:** no se depende de CDN, lo que facilita la demostración sin internet. No se usa Bootstrap.
-- **Imágenes SVG generadas localmente:** cada producto tiene tres variantes para la galería, sin depender de fotografías externas ni de derechos de autor.
+- **Imágenes WebP normalizadas:** cada producto tiene tres variantes cuadradas de 1000 × 1000 px. El comando `normalizar_imagenes` unifica formato, tamaño y proporción, y `seed` conserva las fotos existentes. Las categorías y el placeholder siguen usando SVG local.
 - **Pago simulado:** el checkout valida los datos de tarjeta, pero no procesa pagos reales. Solo se guardan los últimos cuatro dígitos.
 - **Facturas con ReportLab:** se generan en el servidor y se almacenan en `media/facturas/`.
 - **Estadísticas sin Chart.js:** las barras se construyen con HTML/CSS para mantener el proyecto liviano y sin dependencias adicionales.

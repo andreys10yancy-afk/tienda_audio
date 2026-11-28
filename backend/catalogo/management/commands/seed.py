@@ -13,7 +13,7 @@ from django.core.management.base import BaseCommand
 from django.utils import timezone
 from django.utils.text import slugify
 
-from catalogo.imagenes import generar_imagenes_producto, generar_placeholder
+from catalogo.imagenes import generar_placeholder, rutas_imagenes_producto
 from catalogo.models import Categoria, Marca, Producto, ProductoImagen
 from cuentas.models import PerfilUsuario
 from paginas.models import MensajeContacto
@@ -262,7 +262,7 @@ class Command(BaseCommand):
                     "activo": True,
                 },
             )
-            rutas = generar_imagenes_producto(producto)
+            rutas = rutas_imagenes_producto(producto)
             producto.imagen = rutas[0]
             producto.save(update_fields=["imagen"])
             for orden, ruta in enumerate(rutas, start=1):

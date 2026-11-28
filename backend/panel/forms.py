@@ -30,7 +30,7 @@ class ProductoForm(forms.ModelForm):
         widgets = {
             "descripcion": forms.Textarea(attrs={"rows": 4}),
             "imagen": forms.TextInput(
-                attrs={"placeholder": "img/productos/mi-producto-1.svg"}
+                attrs={"placeholder": "img/productos/mi-producto-1.webp"}
             ),
         }
         help_texts = {
@@ -70,7 +70,7 @@ class ProductoImagenForm(forms.ModelForm):
         fields = ["imagen", "alt", "orden"]
         widgets = {
             "imagen": forms.TextInput(
-                attrs={"placeholder": "img/productos/mi-producto-2.svg"}
+                attrs={"placeholder": "img/productos/mi-producto-2.webp"}
             ),
         }
 
