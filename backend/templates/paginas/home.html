@@ -1,6 +1,7 @@
 {% extends "base.html" %}
 {% load static %}
 {% load cop %}
+{% load iconos %}
 
 {% block titulo %}SONORA · Tienda de equipos de audio en Colombia{% endblock %}
 
@@ -43,19 +44,19 @@
   <div class="grid-container">
     <div class="grid-x grid-margin-x small-up-2 medium-up-4">
       <div class="cell confianza-item">
-        <span class="confianza-icono">🚚</span>
+        <span class="confianza-icono">{% icono "camion" %}</span>
         <div><strong>Envío gratis</strong><small>Desde {{ envio_gratis_desde|cop }}</small></div>
       </div>
       <div class="cell confianza-item">
-        <span class="confianza-icono">🛡️</span>
+        <span class="confianza-icono">{% icono "escudo" %}</span>
         <div><strong>Garantía real</strong><small>Hasta 12 meses</small></div>
       </div>
       <div class="cell confianza-item">
-        <span class="confianza-icono">💳</span>
+        <span class="confianza-icono">{% icono "tarjeta" %}</span>
         <div><strong>Pago simulado</strong><small>Tarjeta, PSE o contraentrega</small></div>
       </div>
       <div class="cell confianza-item">
-        <span class="confianza-icono">🎧</span>
+        <span class="confianza-icono">{% icono "auriculares" %}</span>
         <div><strong>Asesoría experta</strong><small>Te ayudamos a elegir</small></div>
       </div>
     </div>
@@ -75,7 +76,7 @@
       {% for categoria in categorias %}
         <div class="cell">
           <a class="categoria-card" href="{% url 'catalogo:lista' %}?categoria={{ categoria.slug }}">
-            <div class="categoria-icono" aria-hidden="true">{{ categoria.icono }}</div>
+            <div class="categoria-icono" aria-hidden="true">{% icono_categoria categoria %}</div>
             <div class="categoria-info">
               <h3>{{ categoria.nombre }}</h3>
               <p>{{ categoria.descripcion }}</p>

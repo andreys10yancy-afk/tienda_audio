@@ -1,5 +1,6 @@
 {% extends "base.html" %}
 {% load cop %}
+{% load iconos %}
 
 {% block titulo %}{{ titulo }} · SONORA{% endblock %}
 {% block descripcion %}{{ subtitulo }}{% endblock %}
@@ -82,7 +83,7 @@
         <div class="chips-categorias" aria-label="Filtrar por categoría">
           <a class="chip {% if not filtros.categoria %}activo{% endif %}" href="{% if solo_ofertas %}{% url 'catalogo:ofertas' %}{% else %}{% url 'catalogo:lista' %}{% endif %}">Todos</a>
           {% for categoria in categorias %}
-            <a class="chip {% if filtros.categoria == categoria.slug %}activo{% endif %}" href="{% querystring categoria=categoria.slug page=None %}">{{ categoria.icono }} {{ categoria.nombre }}</a>
+            <a class="chip {% if filtros.categoria == categoria.slug %}activo{% endif %}" href="{% querystring categoria=categoria.slug page=None %}">{% icono_categoria categoria %} {{ categoria.nombre }}</a>
           {% endfor %}
         </div>
 
@@ -95,7 +96,7 @@
           {% include "partials/paginacion.html" %}
         {% else %}
           <div class="estado-vacio">
-            <span class="estado-vacio-icono">🔎</span>
+            <span class="estado-vacio-icono">{% icono "buscar" %}</span>
             <h2>No encontramos productos con esos filtros</h2>
             <p>Prueba a ampliar el rango de precio, cambiar la categoría o limpiar los filtros.</p>
             <a class="button" href="{% url 'catalogo:lista' %}">Ver todo el catálogo</a>

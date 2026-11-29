@@ -21,12 +21,12 @@ from pedidos.facturas import generar_factura
 from pedidos.models import DetallePedido, HistorialEstadoPedido, Pedido
 
 CATEGORIAS = [
-    ("Audífonos y diademas", "🎧", "Escucha crítica, monitorización y uso diario.", 1),
-    ("Parlantes y monitores", "🔊", "Monitores de estudio y parlantes portátiles.", 2),
-    ("Amplificadores", "🎚️", "Amplificación y mezcla para estudio o escenario.", 3),
-    ("Micrófonos", "🎤", "Captación para voz, instrumentos y podcast.", 4),
-    ("Interfaces de audio", "🎛️", "Conversión y conexión de estudio a la computadora.", 5),
-    ("Cables y accesorios", "🔌", "Todo lo que hace falta para conectar tu equipo.", 6),
+    ("Audífonos y diademas", "auriculares", "Escucha crítica, monitorización y uso diario.", 1),
+    ("Parlantes y monitores", "parlante", "Monitores de estudio y parlantes portátiles.", 2),
+    ("Amplificadores", "amplificador", "Amplificación y mezcla para estudio o escenario.", 3),
+    ("Micrófonos", "microfono", "Captación para voz, instrumentos y podcast.", 4),
+    ("Interfaces de audio", "interfaz", "Conversión y conexión de estudio a la computadora.", 5),
+    ("Cables y accesorios", "cable", "Todo lo que hace falta para conectar tu equipo.", 6),
 ]
 
 MARCAS = [

@@ -14,8 +14,6 @@
     var boton = document.getElementById("tema-toggle");
     if (!boton) return;
     var oscuro = document.documentElement.getAttribute("data-theme") === "dark";
-    var icono = boton.querySelector(".icono-tema");
-    if (icono) icono.textContent = oscuro ? "☀" : "◐";
     boton.setAttribute("aria-label", oscuro ? "Cambiar a modo claro" : "Cambiar a modo oscuro");
     boton.setAttribute("title", oscuro ? "Modo claro" : "Modo oscuro");
   }

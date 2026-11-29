@@ -406,6 +406,7 @@ python manage.py test paginas
 
 - **Plantillas Django en lugar de un frontend separado:** el proyecto final integra el HTML con el backend para simplificar el flujo de compra y la autenticación. La API REST se conserva para consulta y para demostrar el uso de DRF.
 - **Foundation 6 local:** no se depende de CDN, lo que facilita la demostración sin internet. No se usa Bootstrap.
+- **Iconos SVG locales:** la interfaz usa un sprite propio de iconos de línea en `templates/partials/iconos.html`, sin emojis ni librerías externas.
 - **Imágenes WebP normalizadas:** cada producto tiene tres variantes cuadradas de 1000 × 1000 px. El comando `normalizar_imagenes` unifica formato, tamaño y proporción, y `seed` conserva las fotos existentes. Las categorías y el placeholder siguen usando SVG local.
 - **Pago simulado:** el checkout valida los datos de tarjeta, pero no procesa pagos reales. Solo se guardan los últimos cuatro dígitos.
 - **Facturas con ReportLab:** se generan en el servidor y se almacenan en `media/facturas/`.

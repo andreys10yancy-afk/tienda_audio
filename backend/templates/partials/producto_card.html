@@ -1,4 +1,5 @@
 {% load cop %}
+{% load iconos %}
 <article class="producto-card">
   <a class="producto-imagen" href="{{ producto.get_absolute_url }}" aria-label="Ver {{ producto.nombre }}">
     <img src="{{ producto.imagen_url }}" alt="{{ producto.nombre }}" loading="lazy">
@@ -11,7 +12,7 @@
   <div class="producto-cuerpo">
     <p class="producto-marca">{{ producto.marca.nombre }}</p>
     <h3 class="producto-titulo"><a href="{{ producto.get_absolute_url }}">{{ producto.nombre }}</a></h3>
-    <p class="producto-categoria">{{ producto.categoria.icono }} {{ producto.categoria.nombre }}</p>
+    <p class="producto-categoria">{% icono_categoria producto.categoria %} {{ producto.categoria.nombre }}</p>
     <div class="producto-precio">
       {% if producto.tiene_oferta %}<span class="precio-antes">{{ producto.precio|cop }}</span>{% endif %}
       <span class="precio-actual">{{ producto.precio_actual|cop }}</span>

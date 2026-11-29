@@ -1,5 +1,6 @@
 {% extends "panel/base.html" %}
 {% load cop %}
+{% load iconos %}
 
 {% block titulo %}Estadísticas · SONORA{% endblock %}
 
@@ -14,19 +15,19 @@
 
 <div class="kpi-grid">
   <div class="kpi-card kpi-destacado">
-    <span class="kpi-icono">💰</span>
+    <span class="kpi-icono">{% icono "dinero" %}</span>
     <div><small>Ventas históricas</small><strong>{{ total_ventas|cop }}</strong><span>pedidos pagados y posteriores</span></div>
   </div>
   <div class="kpi-card">
-    <span class="kpi-icono">📈</span>
+    <span class="kpi-icono">{% icono "grafico" %}</span>
     <div><small>Ventas del mes</small><strong>{{ ventas_mes_actual|cop }}</strong><span>mes en curso</span></div>
   </div>
   <div class="kpi-card">
-    <span class="kpi-icono">🧾</span>
+    <span class="kpi-icono">{% icono "recibo" %}</span>
     <div><small>Pedidos del mes</small><strong>{{ pedidos_mes_actual }}</strong><span>en todos los estados</span></div>
   </div>
   <div class="kpi-card">
-    <span class="kpi-icono">👥</span>
+    <span class="kpi-icono">{% icono "usuarios" %}</span>
     <div><small>Clientes registrados</small><strong>{{ clientes_total }}</strong><span>ticket promedio {{ ticket_promedio|cop }}</span></div>
   </div>
 </div>

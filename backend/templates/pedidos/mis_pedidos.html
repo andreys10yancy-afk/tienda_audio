@@ -1,5 +1,6 @@
 {% extends "base.html" %}
 {% load cop %}
+{% load iconos %}
 
 {% block titulo %}Mis pedidos · SONORA{% endblock %}
 
@@ -53,7 +54,7 @@
       </div>
     {% else %}
       <div class="estado-vacio">
-        <span class="estado-vacio-icono">📦</span>
+        <span class="estado-vacio-icono">{% icono "caja" %}</span>
         <h2>Todavía no tienes pedidos</h2>
         <p>Cuando completes una compra, aquí podrás ver su estado y descargar la factura.</p>
         <a class="button" href="{% url 'catalogo:lista' %}">Explorar catálogo</a>

@@ -1,5 +1,6 @@
 {% extends "base.html" %}
 {% load static %}
+{% load iconos %}
 
 {% block titulo %}Nosotros · SONORA{% endblock %}
 
@@ -44,10 +45,10 @@
       <div><p class="eyebrow">LO QUE NOS MUEVE</p><h2>Nuestros principios</h2></div>
     </div>
     <div class="grid-x grid-margin-x small-up-1 medium-up-2 large-up-4">
-      <div class="cell"><div class="valor-card"><span>🎯</span><h3>Asesoría honesta</h3><p>Te recomendamos lo que necesitas, no lo más costoso. Si un equipo no encaja con tu proyecto, te lo decimos.</p></div></div>
-      <div class="cell"><div class="valor-card"><span>🔬</span><h3>Fichas claras</h3><p>Especificaciones, conectividad y disponibilidad visibles para que compares sin adivinar.</p></div></div>
-      <div class="cell"><div class="valor-card"><span>🛡️</span><h3>Respaldo real</h3><p>Garantía, devoluciones y acompañamiento después de la compra.</p></div></div>
-      <div class="cell"><div class="valor-card"><span>💬</span><h3>Cerca de ti</h3><p>WhatsApp, correo y preguntas frecuentes para resolver dudas antes y después.</p></div></div>
+      <div class="cell"><div class="valor-card"><span>{% icono "objetivo" %}</span><h3>Asesoría honesta</h3><p>Te recomendamos lo que necesitas, no lo más costoso. Si un equipo no encaja con tu proyecto, te lo decimos.</p></div></div>
+      <div class="cell"><div class="valor-card"><span>{% icono "documento" %}</span><h3>Fichas claras</h3><p>Especificaciones, conectividad y disponibilidad visibles para que compares sin adivinar.</p></div></div>
+      <div class="cell"><div class="valor-card"><span>{% icono "escudo" %}</span><h3>Respaldo real</h3><p>Garantía, devoluciones y acompañamiento después de la compra.</p></div></div>
+      <div class="cell"><div class="valor-card"><span>{% icono "chat" %}</span><h3>Cerca de ti</h3><p>WhatsApp, correo y preguntas frecuentes para resolver dudas antes y después.</p></div></div>
     </div>
   </div>
 </section>

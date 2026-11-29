@@ -475,6 +475,32 @@ html[data-theme="dark"] .franja-superior { background: #030711; }
   padding: 0 4px;
 }
 .icono-tema { font-size: 1.05rem; line-height: 1; }
+.icono-tema .icono { height: 1.15rem; width: 1.15rem; }
+.icono-tema .icono-sol { display: none; }
+html[data-theme="dark"] .icono-tema .icono-sol { display: inline-block; }
+html[data-theme="dark"] .icono-tema .icono-luna { display: none; }
+
+.sprite-iconos { height: 0; overflow: hidden; position: absolute; width: 0; }
+.icono {
+  display: inline-block;
+  fill: none;
+  height: 1.2em;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.8;
+  vertical-align: -0.18em;
+  width: 1.2em;
+}
+.confianza-icono .icono { height: 1.3rem; width: 1.3rem; }
+.categoria-icono .icono { height: 1.65rem; width: 1.65rem; }
+.producto-categoria .icono { height: 1em; width: 1em; }
+.chip .icono { height: 1em; margin-right: 0.15rem; vertical-align: -0.1em; width: 1em; }
+.detalle-beneficios .icono { height: 1.1rem; width: 1.1rem; }
+.contacto-item > span .icono { height: 1.15rem; width: 1.15rem; }
+.valor-card > span .icono { height: 1.5rem; width: 1.5rem; }
+.kpi-icono .icono { height: 1.15rem; width: 1.15rem; }
+.estado-vacio-icono .icono { height: 2.4rem; width: 2.4rem; }
 
 .menu-usuario { position: relative; }
 .menu-usuario summary { list-style: none; }

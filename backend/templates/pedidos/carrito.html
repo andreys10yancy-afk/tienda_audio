@@ -1,5 +1,6 @@
 {% extends "base.html" %}
 {% load cop %}
+{% load iconos %}
 
 {% block titulo %}Carrito de compras · SONORA{% endblock %}
 
@@ -85,7 +86,7 @@
       </div>
     {% else %}
       <div class="estado-vacio">
-        <span class="estado-vacio-icono">🛒</span>
+        <span class="estado-vacio-icono">{% icono "carrito" %}</span>
         <h2>Tu carrito está vacío</h2>
         <p>Explora el catálogo y agrega los equipos que necesitas para tu estudio.</p>
         <a class="button" href="{% url 'catalogo:lista' %}">Ir al catálogo</a>

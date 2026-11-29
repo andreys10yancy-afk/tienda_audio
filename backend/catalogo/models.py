@@ -36,7 +36,9 @@ class Categoria(models.Model):
     slug = models.SlugField(max_length=120, unique=True, blank=True)
     descripcion = models.TextField(blank=True)
     icono = models.CharField(
-        max_length=10, blank=True, help_text="Emoji representativo, por ejemplo 🎧"
+        max_length=32,
+        blank=True,
+        help_text="Clave del icono: auriculares, parlante, amplificador, microfono, interfaz o cable.",
     )
     orden = models.PositiveIntegerField(default=0)
 

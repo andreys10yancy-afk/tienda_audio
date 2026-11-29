@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% load iconos %}
 
 {% block titulo %}Contacto · SONORA{% endblock %}
 
@@ -39,10 +40,10 @@
       <aside class="cell small-12 large-5">
         <div class="panel-sonora">
           <h2>Datos de contacto</h2>
-          <div class="contacto-item"><span>📧</span><div><strong>Correo</strong><p>ventas@sonora.com.co</p></div></div>
-          <div class="contacto-item"><span>💬</span><div><strong>WhatsApp</strong><p>{{ whatsapp_numero }}</p></div></div>
-          <div class="contacto-item"><span>📍</span><div><strong>Ubicación</strong><p>Bogotá, Colombia</p></div></div>
-          <div class="contacto-item"><span>🕒</span><div><strong>Horario</strong><p>Lunes a sábado · 8:00 a 18:00</p></div></div>
+          <div class="contacto-item"><span>{% icono "correo" %}</span><div><strong>Correo</strong><p>ventas@sonora.com.co</p></div></div>
+          <div class="contacto-item"><span>{% icono "chat" %}</span><div><strong>WhatsApp</strong><p>{{ whatsapp_numero }}</p></div></div>
+          <div class="contacto-item"><span>{% icono "ubicacion" %}</span><div><strong>Ubicación</strong><p>Bogotá, Colombia</p></div></div>
+          <div class="contacto-item"><span>{% icono "reloj" %}</span><div><strong>Horario</strong><p>Lunes a sábado · 8:00 a 18:00</p></div></div>
           <a class="button expanded" href="https://wa.me/{{ whatsapp_numero }}?text={{ whatsapp_mensaje|urlencode }}" target="_blank" rel="noopener">Escribir por WhatsApp</a>
         </div>
         <div class="panel-sonora">

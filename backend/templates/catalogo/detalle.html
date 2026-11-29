@@ -1,5 +1,6 @@
 {% extends "base.html" %}
 {% load cop %}
+{% load iconos %}
 
 {% block titulo %}{{ producto.nombre }} · SONORA{% endblock %}
 {% block descripcion %}{{ producto.descripcion|truncatewords:25 }}{% endblock %}
@@ -83,9 +84,9 @@
           {% endif %}
 
           <div class="detalle-beneficios">
-            <div><span>🚚</span><p><strong>Envío gratis</strong><br>Desde {{ envio_gratis_desde|cop }}</p></div>
-            <div><span>🛡️</span><p><strong>Garantía</strong><br>{{ producto.garantia_meses }} meses</p></div>
-            <div><span>↩️</span><p><strong>Devolución</strong><br>Hasta 5 días hábiles</p></div>
+            <div><span>{% icono "camion" %}</span><p><strong>Envío gratis</strong><br>Desde {{ envio_gratis_desde|cop }}</p></div>
+            <div><span>{% icono "escudo" %}</span><p><strong>Garantía</strong><br>{{ producto.garantia_meses }} meses</p></div>
+            <div><span>{% icono "devolucion" %}</span><p><strong>Devolución</strong><br>Hasta 5 días hábiles</p></div>
           </div>
 
           <a class="enlace-whatsapp" href="https://wa.me/{{ whatsapp_numero }}?text={{ whatsapp_texto }}" target="_blank" rel="noopener">

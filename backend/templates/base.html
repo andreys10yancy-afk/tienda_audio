@@ -1,5 +1,6 @@
 {% load static %}
 {% load cop %}
+{% load iconos %}
 <!DOCTYPE html>
 <html lang="es" data-theme="light">
 <head>
@@ -25,6 +26,7 @@
   {% block extra_head %}{% endblock %}
 </head>
 <body>
+  {% include "partials/iconos.html" %}
   <a class="saltar-contenido" href="#contenido">Saltar al contenido principal</a>
 
   <header class="site-header">
@@ -57,7 +59,10 @@
 
           <div class="nav-acciones">
             <button class="btn-icon" id="tema-toggle" type="button" aria-label="Cambiar a modo oscuro" title="Cambiar tema">
-              <span class="icono-tema" aria-hidden="true">◐</span>
+              <span class="icono-tema" aria-hidden="true">
+                {% icono "luna" "icono-luna" %}
+                {% icono "sol" "icono-sol" %}
+              </span>
             </button>
 
             <a class="btn-icon carrito-icono" href="{% url 'pedidos:carrito' %}" aria-label="Carrito de compras">
