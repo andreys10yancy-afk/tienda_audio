@@ -172,7 +172,6 @@ h1, h2, h3, h4 { font-weight: 700; color: var(--texto); }
 }
 .chip:hover { border-color: var(--acento); color: var(--acento); }
 .chip.activo { background: var(--acento); border-color: var(--acento); color: #04120f; font-weight: 700; }
-.chip .emoji { font-size: 1.1rem; }
 
 /* ---------- Filtros ---------- */
 .filtros {

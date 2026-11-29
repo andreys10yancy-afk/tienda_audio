@@ -32,10 +32,10 @@ function dibujarCategorias(categorias) {
   const contenedor = $("#chips-categorias");
   contenedor.innerHTML = `
     <button class="chip${estado.categoria === "" ? " activo" : ""}" data-categoria="">
-      <span class="emoji">🎛️</span> Todos
+      Todos
     </button>` + categorias.map((c) => `
     <button class="chip${estado.categoria === c.slug ? " activo" : ""}" data-categoria="${c.slug}">
-      <span class="emoji">${c.icono}</span> ${c.nombre}
+      ${c.nombre}
     </button>`).join("");
 
   contenedor.querySelectorAll(".chip").forEach((chip) => {
