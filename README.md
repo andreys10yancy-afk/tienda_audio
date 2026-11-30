@@ -416,8 +416,8 @@ El repositorio incluye `render.yaml`, un Blueprint que crea el servicio web y un
 
 ### Qué ocurre durante el despliegue
 
-- `backend/build.sh` instala las dependencias, ejecuta `collectstatic` y aplica las migraciones.
-- `initialDeployHook` ejecuta `python manage.py seed` **una sola vez**, después del primer deploy.
+- `backend/build.sh` instala las dependencias, ejecuta `collectstatic`, aplica las migraciones y llama a `seed_if_empty`.
+- `seed_if_empty` carga los datos de demostración **solo si el catálogo está vacío**. Así el primer deploy queda poblado y los despliegues siguientes no sobrescriben pedidos ni usuarios.
 - `gunicorn` sirve la aplicación y WhiteNoise sirve los archivos estáticos.
 - El hostname de Render se detecta con `RENDER_EXTERNAL_HOSTNAME` para `ALLOWED_HOSTS`, CSRF y `SITE_URL`.
 
