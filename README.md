@@ -434,7 +434,7 @@ Los mismos del `seed`: `admin / Admin123!`, `vendedor / Vendedor123!` y `cliente
 - El plan free se duerme por inactividad: la primera petición puede tardar entre 30 y 50 segundos.
 - Los correos se imprimen en los logs porque se usa el backend de consola. Para SMTP real, configura las variables `EMAIL_*` en el servicio.
 - Las facturas se regeneran solas si no existen, aunque `media/` no sea persistente en Render.
-- Si quieres cambiar el nombre del servicio, recuerda actualizar `SITE_URL` en las variables de entorno.
+- `SITE_URL` se detecta solo desde el hostname de Render. Si usas un dominio propio, configúralo manualmente en las variables de entorno.
 
 ---
 
