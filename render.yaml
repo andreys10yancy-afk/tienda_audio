@@ -1,0 +1,31 @@
+# Despliegue de SONORA en Render.
+# https://dashboard.render.com/blueprints -> New Blueprint Instance
+
+databases:
+  - name: sonora-db
+    plan: free
+    databaseName: sonora
+    user: sonora
+
+services:
+  - type: web
+    name: sonora
+    runtime: python
+    rootDir: backend
+    plan: free
+    region: oregon
+    buildCommand: ./build.sh
+    startCommand: gunicorn config.wsgi:application --bind 0.0.0.0:$PORT
+    # El seed se ejecuta una sola vez, tras el primer deploy.
+    initialDeployHook: python manage.py seed
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: sonora-db
+          property: connectionString
+      - key: DJANGO_SECRET_KEY
+        generateValue: true
+      - key: DJANGO_DEBUG
+        value: "False"
+      - key: WEB_CONCURRENCY
+        value: "1"

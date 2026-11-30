@@ -24,6 +24,7 @@ Proyecto final de Desarrollo Web: una tienda de equipos de audio construida con 
 - [API REST](#api-rest)
 - [Facturas y correos](#facturas-y-correos)
 - [Pruebas](#pruebas)
+- [Despliegue en Render](#despliegue-en-render)
 - [Decisiones de diseño](#decisiones-de-diseño)
 - [Solución de problemas](#solución-de-problemas)
 
@@ -399,6 +400,41 @@ python manage.py test cuentas
 python manage.py test panel
 python manage.py test paginas
 ```
+
+---
+
+## Despliegue en Render
+
+El repositorio incluye `render.yaml`, un Blueprint que crea el servicio web y una base PostgreSQL.
+
+### Pasos en el dashboard
+
+1. Entra en <https://dashboard.render.com/blueprints> y pulsa **New Blueprint Instance**.
+2. Conecta el repositorio de GitHub y selecciona la rama `main`.
+3. Ponle un nombre al proyecto y pulsa **Apply**. Render creará una base `sonora-db` (plan free) y el servicio web `sonora` con `rootDir: backend`.
+4. Espera a que termine el build. La URL será `https://sonora.onrender.com` o la que Render asigne.
+
+### Qué ocurre durante el despliegue
+
+- `backend/build.sh` instala las dependencias, ejecuta `collectstatic` y aplica las migraciones.
+- `initialDeployHook` ejecuta `python manage.py seed` **una sola vez**, después del primer deploy.
+- `gunicorn` sirve la aplicación y WhiteNoise sirve los archivos estáticos.
+- El hostname de Render se detecta con `RENDER_EXTERNAL_HOSTNAME` para `ALLOWED_HOSTS`, CSRF y `SITE_URL`.
+
+### Variables de entorno
+
+El Blueprint configura automáticamente `DATABASE_URL`, `DJANGO_SECRET_KEY` y `DJANGO_DEBUG=False`. En local se siguen usando `backend/.env` (opcional) o los valores por defecto de `settings.py`.
+
+### Usuarios disponibles tras el despliegue
+
+Los mismos del `seed`: `admin / Admin123!`, `vendedor / Vendedor123!` y `cliente / Cliente123!`.
+
+### Notas
+
+- El plan free se duerme por inactividad: la primera petición puede tardar entre 30 y 50 segundos.
+- Los correos se imprimen en los logs porque se usa el backend de consola. Para SMTP real, configura las variables `EMAIL_*` en el servicio.
+- Las facturas se regeneran solas si no existen, aunque `media/` no sea persistente en Render.
+- Si quieres cambiar el nombre del servicio, recuerda actualizar `SITE_URL` en las variables de entorno.
 
 ---
 

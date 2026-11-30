@@ -10,6 +10,7 @@ from pathlib import Path
 
 from django.contrib.messages import constants as messages
 from dotenv import load_dotenv
+import dj_database_url
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
@@ -25,7 +26,11 @@ SECRET_KEY = os.environ.get(
     "django-insecure-sonora-proyecto-final-cambiar-en-produccion",
 )
 
-DEBUG = os.environ.get("DJANGO_DEBUG", "True") == "True"
+# En Render se fuerza DEBUG=False desde las variables de entorno; si no se
+# configurara, el hecho de estar en Render ya lo desactiva por seguridad.
+DEBUG = os.environ.get(
+    "DJANGO_DEBUG", "False" if "RENDER" in os.environ else "True"
+) == "True"
 
 ALLOWED_HOSTS = [
     "localhost",
@@ -34,10 +39,17 @@ ALLOWED_HOSTS = [
     "testserver",
 ]
 
+# Render expone automáticamente el hostname del servicio.
+RENDER_EXTERNAL_HOSTNAME = os.environ.get("RENDER_EXTERNAL_HOSTNAME", "")
+if RENDER_EXTERNAL_HOSTNAME and RENDER_EXTERNAL_HOSTNAME not in ALLOWED_HOSTS:
+    ALLOWED_HOSTS.append(RENDER_EXTERNAL_HOSTNAME)
+
 CSRF_TRUSTED_ORIGINS = [
     "http://localhost:8000",
     "http://127.0.0.1:8000",
 ]
+if RENDER_EXTERNAL_HOSTNAME:
+    CSRF_TRUSTED_ORIGINS.append(f"https://{RENDER_EXTERNAL_HOSTNAME}")
 
 
 # ---------------------------------------------------------------------------
@@ -66,6 +78,7 @@ INSTALLED_APPS = [
 
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
+    "whitenoise.middleware.WhiteNoiseMiddleware",
     "corsheaders.middleware.CorsMiddleware",
     "django.contrib.sessions.middleware.SessionMiddleware",
     "django.middleware.common.CommonMiddleware",
@@ -110,6 +123,12 @@ DATABASES = {
         "PORT": os.environ.get("DB_PORT", "5432"),
     }
 }
+
+# Render entrega una URL de conexión; en local se siguen usando DB_* / .env.
+if os.environ.get("DATABASE_URL"):
+    DATABASES["default"] = dj_database_url.parse(
+        os.environ["DATABASE_URL"], conn_max_age=600
+    )
 
 
 # ---------------------------------------------------------------------------
@@ -184,6 +203,15 @@ STATIC_URL = "static/"
 STATICFILES_DIRS = [BASE_DIR / "static"]
 STATIC_ROOT = BASE_DIR / "staticfiles"
 
+# WhiteNoise comprime y versiona los estáticos en producción.
+if not DEBUG:
+    STORAGES = {
+        "default": {"BACKEND": "django.core.files.storage.FileSystemStorage"},
+        "staticfiles": {
+            "BACKEND": "whitenoise.storage.CompressedStaticFilesStorage"
+        },
+    }
+
 MEDIA_URL = "/media/"
 MEDIA_ROOT = BASE_DIR / "media"
 
@@ -227,7 +255,10 @@ COSTO_ENVIO = 25000
 UMBRAL_STOCK_BAJO = int(os.environ.get("UMBRAL_STOCK_BAJO", "5"))
 
 # URL base para enlaces absolutos en correos.
-SITE_URL = os.environ.get("SITE_URL", "http://127.0.0.1:8000")
+SITE_URL = os.environ.get(
+    "SITE_URL",
+    f"https://{RENDER_EXTERNAL_HOSTNAME}" if RENDER_EXTERNAL_HOSTNAME else "http://127.0.0.1:8000",
+)
 
 
 # ---------------------------------------------------------------------------
