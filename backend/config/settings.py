@@ -242,7 +242,7 @@ EMAIL_TIENDA = os.environ.get("EMAIL_TIENDA", "ventas@sonora.com.co")
 # ---------------------------------------------------------------------------
 
 # Número de WhatsApp en formato internacional, sin + ni espacios.
-WHATSAPP_NUMERO = os.environ.get("WHATSAPP_NUMERO", "573001234567")
+WHATSAPP_NUMERO = os.environ.get("WHATSAPP_NUMERO", "573018115520")
 WHATSAPP_MENSAJE = os.environ.get(
     "WHATSAPP_MENSAJE", "Hola SONORA, quiero asesoría sobre un equipo de audio."
 )

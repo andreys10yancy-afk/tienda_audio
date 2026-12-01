@@ -34,7 +34,7 @@
       <div class="grid-container franja-interna">
         <span>Envío gratis desde {{ envio_gratis_desde|cop }}</span>
         <span class="hide-for-small-only">Garantía de hasta 12 meses · Pago 100% simulado</span>
-        <a href="https://wa.me/{{ whatsapp_numero }}?text={{ whatsapp_mensaje|urlencode }}" target="_blank" rel="noopener">WhatsApp {{ whatsapp_numero }}</a>
+        <a href="https://wa.me/{{ whatsapp_numero }}?text={{ whatsapp_mensaje|urlencode }}" target="_blank" rel="noopener">WhatsApp {{ whatsapp_visible }}</a>
       </div>
     </div>
 
@@ -141,7 +141,7 @@
         <div class="cell small-12 medium-6 large-3">
           <h4>Contacto</h4>
           <p class="footer-texto">ventas@sonora.com.co</p>
-          <p class="footer-texto">WhatsApp: {{ whatsapp_numero }}</p>
+          <p class="footer-texto">WhatsApp: {{ whatsapp_visible }}</p>
           <p class="footer-texto">Lun a sáb · 8:00 a 18:00</p>
           <div class="footer-pagos">
             <span>VISA</span><span>Mastercard</span><span>PSE</span><span>Contraentrega</span>
